@@ -1,25 +1,27 @@
-# ASX Momentum Digest — 2026-12-15
+# ASX Momentum Digest — 2026-12-16
 
-**Scanned:** 1757 stocks | **Passed filters:** 705 | **Uptrends (CU):** 13 | **Accelerating:** 8 | **New Uptrends:** 2 | **Lost Uptrends:** 5
+**Scanned:** 1757 stocks | **Passed filters:** 939 | **Uptrends (CU):** 11 | **Accelerating:** 7 | **New Uptrends:** 1 | **Lost Uptrends:** 4
 
-## Track 1: Momentum Candidates (9)
+## Track 1: Momentum Candidates (7)
 
 Stocks in continuous uptrend (CU), accelerating (AC), or newly entering uptrend (NU). Ranked by composite momentum score.
 
 | # | Ticker | Name | Price | Score | Flags | 1W | 1M | 3M | 6M | 1Y | From 52wH | MCap | Vol(20d) | Sector |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **AVH** | AVH | $5.75 | 7 | Uptrend | +17.8% | +3.0% | +69.3% | +153.4% | +6.8% | +0.0% | — | 417K | Unknown |
-| 2 | **DTL** | DTL | $16.88 | 7 | Uptrend | +5.0% | +8.2% | +40.4% | +9.0% | +11.7% | +0.0% | — | 455K | Unknown |
-| 3 | **CLV** | CLV | $1.32 | 6 | Uptrend, NewUptrend | +10.9% | +16.7% | +17.3% | +1.1% | +9.9% | -2.2% | — | 469K | Unknown |
-| 4 | **CDA** | CDA | $61.97 | 7 | Uptrend, Ext.Uptrend | +4.4% | +8.7% | +20.0% | +6.6% | +47.0% | -9.6% | — | 658K | Unknown |
-| 5 | **MSV** | MSV | $0.72 | 6 | Uptrend | +6.6% | +6.2% | +18.5% | +14.6% | +65.4% | -0.7% | — | 1.0M | Unknown |
-| 6 | **PWH** | PWH | $13.06 | 6 | Uptrend | +4.4% | +9.6% | +10.3% | +25.5% | +6.6% | +0.0% | — | 188K | Unknown |
-| 7 | **GTK** | GTK | $4.17 | 6 | Accelerating | +3.0% | +8.3% | +10.7% | +11.6% | -60.6% | -44.4% | — | 458K | Unknown |
-| 8 | **EBO** | EBO | $18.70 | 5 | Accelerating | +3.2% | +3.1% | +7.8% | +2.1% | -30.3% | -20.3% | — | 95K | Unknown |
-| 9 | **RHC** | RHC | $55.74 | 5 | Uptrend | +1.2% | +0.1% | +2.7% | +39.2% | +10.9% | -0.6% | — | 1.9M | Unknown |
+| 1 | **AVH** | AVITA MED CDI 5:1 [AVH] | $5.58 | 6 | Uptrend | +7.5% | +12.3% | +65.6% | +157.1% | +6.9% | -3.0% | $884M | 409K | Healthcare |
+| 2 | **DTL** | DATA3 FPO [DTL] | $16.75 | 7 | Uptrend | +1.8% | +10.8% | +39.5% | +8.9% | +12.3% | -0.8% | $2.6B | 460K | Technology |
+| 3 | **CDA** | CODAN FPO [CDA] | $61.78 | 7 | Uptrend, Ext.Uptrend | +1.4% | +13.2% | +10.0% | +14.2% | +48.5% | -9.8% | $11.3B | 668K | Technology |
+| 4 | **MSV** | MITCH SERV FPO [MSV] | $0.74 | 6 | Uptrend | +7.2% | +11.3% | +11.7% | +17.8% | +65.4% | +0.0% | $157M | 1.0M | Basic Materials |
+| 5 | **SDF** | STEADFAST FPO [SDF] | $5.82 | 7 | Uptrend | +0.2% | +0.2% | +1.4% | +11.4% | +4.1% | -0.2% | $6.5B | 5.3M | Financial Services |
+| 6 | **PWH** | PWR HLDING FPO [PWH] | $12.98 | 6 | Uptrend | +1.2% | +12.0% | +11.3% | +22.1% | +15.1% | -0.6% | $1.3B | 184K | Consumer Cyclical |
+| 7 | **RMC** | RESIMAC FPO [RMC] | $0.87 | 6 | Accelerating | +4.2% | +1.2% | +3.1% | +1.2% | -1.3% | -13.1% | $344M | 83K | Financial Services |
 
 **Sector breakdown:**
-- Unknown: 9 (AVH, DTL, CLV, CDA, MSV, PWH, GTK, EBO, RHC)
+- Technology: 2 (DTL, CDA)
+- Financial Services: 2 (SDF, RMC)
+- Healthcare: 1 (AVH)
+- Basic Materials: 1 (MSV)
+- Consumer Cyclical: 1 (PWH)
 
 ## Track 2: Reversal Candidates (20)
 
@@ -27,31 +29,35 @@ Stocks 40%+ below 52-week high but showing positive recent segments. Not buy sig
 
 | # | Ticker | Name | Price | From 52wH | From 5yH | 1W | 1M | Score | Wk Streak | MCap | Vol(20d) | Sector |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **CTD** | CTD | $4.76 | -70.4% | -81.0% | +13.6% | +20.1% | 4 | +4 | — | 892K | Unknown |
-| 2 | **DRO** | DRO | $1.35 | -71.4% | -79.5% | +8.4% | +5.9% | 6 | +1 | — | 8.6M | Unknown |
-| 3 | **OCL** | OCL | $6.85 | -60.1% | -69.0% | +1.5% | +5.0% | 5 | +3 | — | 86K | Unknown |
-| 4 | **MPW** | MPW | $1.37 | -55.8% | -71.8% | +1.5% | +9.8% | 4 | +1 | — | 128K | Unknown |
-| 5 | **CEL** | CEL | $1.48 | -63.0% | -79.1% | +8.0% | -9.3% | 2 | +2 | — | 149K | Unknown |
-| 6 | **GTK** | GTK | $4.17 | -44.4% | -68.0% | +3.0% | +8.3% | 6 | +1 | — | 458K | Unknown |
-| 7 | **BRE** | BRE | $2.06 | -68.8% | -68.8% | -6.4% | +20.2% | 3 | -2 | — | 1.7M | Unknown |
-| 8 | **CYL** | CYL | $4.80 | -50.2% | -50.2% | -3.0% | +16.7% | 4 | +4 | — | 1.6M | Unknown |
-| 9 | **MMI** | MMI | $0.97 | -46.0% | -48.9% | +0.5% | +12.9% | 5 | +1 | — | 278K | Unknown |
-| 10 | **LRV** | LRV | $0.77 | -52.0% | -52.0% | +18.6% | -12.8% | 4 | +2 | — | 2.0M | Unknown |
-| 11 | **KAO** | KAO | $0.67 | -75.0% | -75.0% | -16.2% | +6.7% | 2 | -2 | — | 253K | Unknown |
-| 12 | **DYL** | DYL | $0.76 | -74.1% | -74.1% | +6.3% | -8.4% | 4 | +1 | — | 10.9M | Unknown |
-| 13 | **PDN** | PDN | $7.40 | -49.1% | -58.4% | +6.2% | -2.8% | 4 | +4 | — | 5.6M | Unknown |
-| 14 | **BAP** | BAP | $0.85 | -62.7% | -87.4% | -3.9% | +4.7% | 3 | +1 | — | 3.6M | Unknown |
-| 15 | **PFP** | PFP | $2.89 | -40.5% | -49.4% | +0.7% | +0.4% | 5 | -1 | — | 330K | Unknown |
-| 16 | **MGH** | MGH | $3.72 | -47.5% | -47.5% | +7.5% | -11.3% | 4 | +3 | — | 3.1M | Unknown |
-| 17 | **GDG** | GDG | $2.64 | -57.3% | -65.1% | +1.5% | -14.5% | 5 | +2 | — | 1.9M | Unknown |
-| 18 | **LLC** | LLC | $1.68 | -66.7% | -84.2% | +4.0% | -29.4% | 1 | +1 | — | 5.6M | Unknown |
-| 19 | **LTR** | LTR | $0.53 | -80.1% | -83.3% | +1.0% | -21.2% | 3 | +1 | — | 34.8M | Unknown |
-| 20 | **NYR** | NYR | $0.53 | -62.0% | -62.0% | +0.0% | +4.0% | 4 | -2 | — | 142K | Unknown |
+| 1 | **DRO** | DRONE FPO [DRO] | $1.37 | -71.1% | -79.2% | +5.4% | +16.1% | 6 | +1 | $1.3B | 8.5M | Industrials |
+| 2 | **CTD** | CORP TRAV FPO [CTD] | $4.43 | -72.4% | -82.3% | +2.5% | +23.8% | 4 | -1 | $615M | 906K | Consumer Cyclical |
+| 3 | **VUL** | VULCAN E FPO [VUL] | $1.26 | -74.2% | -89.7% | +11.5% | +1.8% | 3 | +1 | $603M | 6.0M | Basic Materials |
+| 4 | **OCL** | OBJECTIVE FPO [OCL] | $6.89 | -59.9% | -68.8% | +3.0% | +4.2% | 5 | +3 | $652M | 88K | Technology |
+| 5 | **SKS** | SKS TECH FPO [SKS] | $6.45 | -42.3% | -42.3% | +6.1% | +8.8% | 6 | +4 | $745M | 806K | Industrials |
+| 6 | **MPW** | METALPWLTD FPO [MPW] | $1.36 | -56.0% | -71.9% | +1.1% | +12.5% | 4 | +1 | $214M | 133K | Basic Materials |
+| 7 | **ELV** | ELEVRA LTH FPO [ELV] | $3.08 | -77.7% | -94.6% | +12.8% | -25.8% | 3 | +1 | $595M | 3.3M | Basic Materials |
+| 8 | **LTR** | LIONTOWN FPO [LTR] | $0.56 | -78.6% | -82.1% | +9.7% | -19.5% | 3 | +1 | $1.8B | 35.5M | Basic Materials |
+| 9 | **CYL** | CAT METALS FPO [CYL] | $4.72 | -51.0% | -51.0% | -3.1% | +14.1% | 4 | +4 | $1.2B | 1.6M | Basic Materials |
+| 10 | **BRE** | BRZLINRARE FPO [BRE] | $2.09 | -68.4% | -68.4% | -3.2% | +21.3% | 3 | -2 | $577M | 1.7M | Basic Materials |
+| 11 | **MMI** | METROMININ FPO [MMI] | $0.97 | -46.0% | -48.9% | +2.1% | +11.1% | 6 | +1 | $300M | 290K | Basic Materials |
+| 12 | **PLS** | PLSGROUP FPO [PLS] | $2.66 | -60.2% | -60.2% | +7.7% | -14.5% | 4 | +1 | $8.6B | 53.4M | Basic Materials |
+| 13 | **LLC** | LEND LEASE STAPLED [LLC] | $1.70 | -66.2% | -83.9% | +7.6% | -29.5% | 1 | +1 | $1.2B | 5.2M | Real Estate |
+| 14 | **PDN** | PALADIN FPO [PDN] | $7.50 | -48.4% | -57.9% | +8.2% | -1.1% | 4 | +4 | $3.9B | 5.4M | Energy |
+| 15 | **DYL** | D YELLOW FPO [DYL] | $0.76 | -74.1% | -74.1% | +8.6% | -6.7% | 4 | +1 | $736M | 10.8M | Energy |
+| 16 | **WBT** | WEEBITNANO FPO [WBT] | $2.17 | -74.8% | -75.2% | +8.5% | -12.7% | 4 | +1 | $528M | 1.9M | Technology |
+| 17 | **SLX** | SILEX FPO [SLX] | $3.12 | -68.0% | -70.3% | +8.3% | -1.7% | 4 | +1 | $870M | 2.0M | Technology |
+| 18 | **MGH** | MAAS GROUP FPO [MGH] | $3.91 | -44.9% | -44.9% | +12.7% | -10.1% | 4 | +3 | $1.3B | 3.2M | Industrials |
+| 19 | **COH** | COCHLEAR FPO [COH] | $161.54 | -40.4% | -51.5% | +2.3% | +4.7% | 5 | +1 | $10.6B | 289K | Healthcare |
+| 20 | **CEL** | CHAL GOLD FPO [CEL] | $1.50 | -62.5% | -78.9% | -6.2% | +6.7% | 3 | +2 | $257M | 151K | Basic Materials |
 
 **Sector breakdown:**
-- Unknown: 20 (CTD, DRO, OCL, MPW, CEL, GTK, BRE, CYL, MMI, LRV +10 more)
+- Basic Materials: 9 (VUL, MPW, ELV, LTR, CYL, BRE, MMI, PLS, CEL)
+- Industrials: 3 (DRO, SKS, MGH)
+- Technology: 3 (OCL, WBT, SLX)
+- Energy: 2 (PDN, DYL)
+- Consumer Cyclical: 1 (CTD)
+- Real Estate: 1 (LLC)
+- Healthcare: 1 (COH)
 
 ---
-> ⚠️ Coverage gaps: 0 tickers not downloaded, 0 batch(es) dropped, 705 info lookups failed.
-
 *Filters: min price $0.50, min mcap $100M, min vol 50,000. General information only. Not personal financial advice.*
