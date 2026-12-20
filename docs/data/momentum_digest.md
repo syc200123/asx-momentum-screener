@@ -1,30 +1,33 @@
-# ASX Momentum Digest — 2026-12-17
+# ASX Momentum Digest — 2026-12-20
 
-**Scanned:** 1757 stocks | **Passed filters:** 935 | **Uptrends (CU):** 14 | **Accelerating:** 13 | **New Uptrends:** 4 | **Lost Uptrends:** 2
+**Scanned:** 1757 stocks | **Passed filters:** 937 | **Uptrends (CU):** 13 | **Accelerating:** 16 | **New Uptrends:** 3 | **Lost Uptrends:** 4
 
-## Track 1: Momentum Candidates (11)
+## Track 1: Momentum Candidates (13)
 
 Stocks in continuous uptrend (CU), accelerating (AC), or newly entering uptrend (NU). Ranked by composite momentum score.
 
 | # | Ticker | Name | Price | Score | Flags | 1W | 1M | 3M | 6M | 1Y | From 52wH | MCap | Vol(20d) | Sector |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **AVH** | AVITA MED CDI 5:1 [AVH] | $5.75 | 6 | Uptrend | +8.5% | +17.8% | +52.0% | +163.1% | +9.2% | +0.0% | $911M | 398K | Healthcare |
-| 2 | **ALI** | ARGO GLOBL FPO [ALI] | $2.70 | 7 | Uptrend, Ext.Uptrend, NewUptrend | +1.5% | +2.7% | +4.9% | +2.6% | +5.3% | +0.0% | $510M | 81K | Financial Services |
-| 3 | **ASX** | ASX FPO [ASX] | $70.40 | 6 | Uptrend, NewUptrend | +0.3% | +5.0% | +19.9% | +9.1% | +1.3% | -0.4% | $13.9B | 773K | Financial Services |
-| 4 | **DTL** | DATA3 FPO [DTL] | $17.33 | 6 | Uptrend, Accelerating | +5.4% | +17.1% | +26.6% | +16.9% | +7.8% | +0.0% | $2.7B | 457K | Technology |
-| 5 | **CPU** | CSHARE FPO [CPU] | $49.75 | 7 | Uptrend, Ext.Uptrend | +1.3% | +7.8% | +11.3% | +13.2% | +10.1% | -1.8% | — | 1.9M | Financial Services |
-| 6 | **MSV** | MITCH SERV FPO [MSV] | $0.72 | 7 | Uptrend, Ext.Uptrend | +5.1% | +14.1% | +9.0% | +21.5% | +53.1% | -2.0% | $154M | 909K | Basic Materials |
-| 7 | **SOL** | SOUL W.H. FPO [SOL] | $47.86 | 7 | Uptrend, Ext.Uptrend | +0.3% | +0.7% | +6.6% | +2.1% | +26.1% | -2.2% | $18.2B | 554K | Financial Services |
-| 8 | **TPG** | TPGLIMITED FPO [TPG] | $4.33 | 5 | Uptrend, NewUptrend | +1.2% | +6.2% | +4.1% | +4.6% | +3.6% | -0.5% | $8.5B | 7.5M | Communication Services |
-| 9 | **CGS** | COGSTATE FPO [CGS] | $3.83 | 6 | Uptrend | +0.8% | +5.6% | +9.4% | +18.2% | +25.3% | +0.0% | $661M | 367K | Healthcare |
-| 10 | **GTK** | GENTRACK FPO NZX [GTK] | $4.34 | 5 | Accelerating | +7.5% | +7.2% | +17.4% | +2.2% | -57.3% | -42.1% | $490M | 452K | Technology |
-| 11 | **SDF** | STEADFAST FPO [SDF] | $5.83 | 6 | Uptrend | +0.2% | +0.7% | +1.0% | +13.3% | +3.7% | +0.0% | $6.5B | 5.4M | Financial Services |
+| 1 | **AVH** | AVITA MED CDI 5:1 [AVH] | $5.78 | 6 | Uptrend | +10.5% | +10.8% | +54.8% | +177.3% | +8.9% | +0.0% | $916M | 392K | Healthcare |
+| 2 | **MND** | MONADEL FPO [MND] | $34.69 | 6 | Uptrend, Accelerating, NewUptrend | +2.0% | +4.0% | +6.7% | +9.1% | +10.9% | -2.0% | $3.5B | 202K | Industrials |
+| 3 | **DTL** | DATA3 FPO [DTL] | $17.56 | 6 | Uptrend, Accelerating | +6.8% | +17.1% | +26.6% | +16.9% | +7.8% | +0.0% | $2.7B | 489K | Technology |
+| 4 | **CPU** | CSHARE FPO [CPU] | $49.80 | 7 | Uptrend, Ext.Uptrend | +1.4% | +7.8% | +11.3% | +13.2% | +10.1% | -1.7% | — | 2.1M | Financial Services |
+| 5 | **SOL** | SOUL W.H. FPO [SOL] | $47.85 | 7 | Uptrend, Ext.Uptrend | +0.2% | +0.7% | +6.6% | +2.1% | +26.1% | -2.2% | $18.2B | 598K | Financial Services |
+| 6 | **PWH** | PWR HLDING FPO [PWH] | $13.03 | 5 | Uptrend, NewUptrend | +1.1% | +15.1% | +11.0% | +21.7% | +13.1% | -0.2% | $1.3B | 210K | Consumer Cyclical |
+| 7 | **ALI** | ARGO GLOBL FPO [ALI] | $2.69 | 7 | Uptrend, Ext.Uptrend | +1.1% | +2.7% | +4.9% | +2.6% | +5.3% | -0.4% | $508M | 84K | Financial Services |
+| 8 | **ASX** | ASX FPO [ASX] | $71.18 | 6 | Uptrend | +1.4% | +5.0% | +19.9% | +9.1% | +1.3% | +0.0% | $14.0B | 850K | Financial Services |
+| 9 | **CGS** | COGSTATE FPO [CGS] | $3.83 | 6 | Uptrend | +2.4% | +2.7% | +6.1% | +26.4% | +24.4% | +0.0% | $661M | 363K | Healthcare |
+| 10 | **GTK** | GENTRACK FPO NZX [GTK] | $4.37 | 5 | Accelerating | +8.2% | +7.2% | +17.4% | +2.2% | -57.3% | -41.7% | $493M | 469K | Technology |
+| 11 | **SDF** | STEADFAST FPO [SDF] | $5.84 | 6 | Uptrend | +0.5% | +0.3% | +1.2% | +13.5% | +1.9% | +0.0% | $6.5B | 5.8M | Financial Services |
+| 12 | **TPG** | TPGLIMITED FPO [TPG] | $4.33 | 5 | Uptrend | +1.2% | +6.2% | +4.1% | +4.6% | +3.6% | -0.5% | $8.5B | 8.0M | Communication Services |
+| 13 | **WHF** | WHITEFIELD FPO [WHF] | $5.22 | 5 | Accelerating | +1.8% | +2.6% | +5.9% | +3.7% | -9.4% | -0.6% | $627M | 87K | Financial Services |
 
 **Sector breakdown:**
-- Financial Services: 5 (ALI, ASX, CPU, SOL, SDF)
+- Financial Services: 6 (CPU, SOL, ALI, ASX, SDF, WHF)
 - Healthcare: 2 (AVH, CGS)
 - Technology: 2 (DTL, GTK)
-- Basic Materials: 1 (MSV)
+- Industrials: 1 (MND)
+- Consumer Cyclical: 1 (PWH)
 - Communication Services: 1 (TPG)
 
 ## Track 2: Reversal Candidates (20)
@@ -33,37 +36,37 @@ Stocks 40%+ below 52-week high but showing positive recent segments. Not buy sig
 
 | # | Ticker | Name | Price | From 52wH | From 5yH | 1W | 1M | Score | Wk Streak | MCap | Vol(20d) | Sector |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **DRO** | DRONE FPO [DRO] | $1.38 | -71.0% | -79.2% | +7.4% | +23.1% | 5 | +1 | $1.3B | 8.1M | Industrials |
-| 2 | **BRE** | BRZLINRARE FPO [BRE] | $2.25 | -66.0% | -66.0% | +5.9% | +19.8% | 4 | +1 | $620M | 1.7M | Basic Materials |
-| 3 | **TUA** | TUAS LTD FPO [TUA] | $1.68 | -78.0% | -79.8% | +12.8% | +8.4% | 4 | +1 | $919M | 3.1M | Communication Services |
-| 4 | **CYL** | CAT METALS FPO [CYL] | $4.72 | -51.0% | -51.0% | +0.4% | +17.2% | 5 | +4 | $1.2B | 1.5M | Basic Materials |
-| 5 | **VUL** | VULCAN E FPO [VUL] | $1.32 | -72.9% | -88.2% | +15.2% | +7.0% | 3 | +1 | $632M | 5.8M | Basic Materials |
-| 6 | **OCL** | OBJECTIVE FPO [OCL] | $7.18 | -58.2% | -67.5% | +6.8% | +8.4% | 5 | +3 | $683M | 88K | Technology |
-| 7 | **PDN** | PALADIN FPO [PDN] | $7.77 | -46.6% | -56.4% | +12.8% | +2.2% | 4 | +4 | $4.0B | 4.5M | Energy |
-| 8 | **SPL** | STARPHARMA FPO [SPL] | $0.51 | -41.4% | -62.1% | +8.5% | +13.3% | 5 | +4 | $246M | 453K | Healthcare |
-| 9 | **IEL** | IEL FPO [IEL] | $2.64 | -56.2% | -91.8% | +4.8% | +4.1% | 3 | +1 | $735M | 1.8M | Consumer Defensive |
-| 10 | **PNR** | PANTORO FPO [PNR] | $3.51 | -40.4% | -50.8% | +1.7% | +10.9% | 6 | +4 | $1.4B | 3.8M | Basic Materials |
-| 11 | **ZIP** | ZIPCOLTD FPO [ZIP] | $10.08 | -43.4% | -58.1% | +5.2% | +2.5% | 3 | +4 | $2.5B | 2.8M | Financial Services |
-| 12 | **LTR** | LIONTOWN FPO [LTR] | $0.58 | -77.8% | -81.4% | +12.5% | -11.9% | 3 | +1 | $1.9B | 32.4M | Basic Materials |
-| 13 | **PXA** | PEXAGROUP FPO [PXA] | $6.96 | -56.3% | -65.8% | +1.0% | +0.4% | 4 | +3 | $1.2B | 596K | Technology |
-| 14 | **ASB** | AUSTAL LTD FPO [ASB] | $4.47 | -49.0% | -49.0% | +1.6% | +3.5% | 5 | +1 | $1.9B | 1.2M | Industrials |
-| 15 | **APE** | EAGERS FPO [APE] | $15.09 | -46.3% | -55.0% | +2.2% | +3.4% | 3 | +3 | $4.3B | 1.2M | Consumer Cyclical |
-| 16 | **ELV** | ELEVRA LTH FPO [ELV] | $3.20 | -76.8% | -94.4% | +14.7% | -17.7% | 3 | +1 | $618M | 3.2M | Basic Materials |
-| 17 | **PLS** | PLSGROUP FPO [PLS] | $2.72 | -59.3% | -59.3% | +13.3% | -7.7% | 3 | +1 | $8.8B | 52.0M | Basic Materials |
-| 18 | **DVP** | DEVELOP FPO [DVP] | $2.53 | -66.3% | -66.3% | +9.1% | -26.6% | 3 | +1 | $835M | 2.0M | Basic Materials |
-| 19 | **CTD** | CORP TRAV FPO [CTD] | $4.33 | -73.1% | -82.8% | -3.8% | +33.1% | 3 | -1 | $602M | 913K | Consumer Cyclical |
-| 20 | **MPW** | METALPWLTD FPO [MPW] | $1.35 | -56.3% | -72.1% | +0.4% | +8.9% | 3 | +1 | $213M | 138K | Basic Materials |
+| 1 | **DRO** | DRONE FPO [DRO] | $1.41 | -70.4% | -78.7% | +9.8% | +23.1% | 5 | +1 | $1.3B | 8.6M | Industrials |
+| 2 | **BRE** | BRZLINRARE FPO [BRE] | $2.27 | -65.7% | -65.7% | +7.1% | +19.8% | 4 | +1 | $627M | 1.7M | Basic Materials |
+| 3 | **OCL** | OBJECTIVE FPO [OCL] | $7.48 | -55.6% | -66.1% | +10.0% | +11.7% | 5 | +3 | $708M | 91K | Technology |
+| 4 | **TUA** | TUAS LTD FPO [TUA] | $1.70 | -77.8% | -79.6% | +13.8% | +8.4% | 4 | +1 | $930M | 3.3M | Communication Services |
+| 5 | **VUL** | VULCAN E FPO [VUL] | $1.32 | -72.9% | -87.8% | +15.2% | +7.0% | 3 | +1 | $634M | 6.8M | Basic Materials |
+| 6 | **CYL** | CAT METALS FPO [CYL] | $4.73 | -50.9% | -50.9% | +0.6% | +17.2% | 5 | +4 | $1.2B | 1.6M | Basic Materials |
+| 7 | **PDN** | PALADIN FPO [PDN] | $7.53 | -48.2% | -57.7% | +9.3% | +2.2% | 4 | +4 | $3.9B | 5.2M | Energy |
+| 8 | **PXA** | PEXAGROUP FPO [PXA] | $7.19 | -54.8% | -64.7% | +6.0% | +1.3% | 4 | +3 | $1.3B | 800K | Technology |
+| 9 | **MAF** | MA FIN GRP FPO [MAF] | $4.73 | -57.1% | -57.1% | +6.8% | +1.4% | 4 | +1 | $943M | 412K | Financial Services |
+| 10 | **IEL** | IEL FPO [IEL] | $2.75 | -54.4% | -91.4% | +9.1% | +4.1% | 3 | +1 | $765M | 1.9M | Consumer Defensive |
+| 11 | **ZIP** | ZIPCOLTD FPO [ZIP] | $10.32 | -42.0% | -57.1% | +7.7% | +2.5% | 3 | +4 | $2.6B | 3.0M | Financial Services |
+| 12 | **LLC** | LEND LEASE STAPLED [LLC] | $1.78 | -64.5% | -83.1% | +10.2% | -5.8% | 1 | +1 | $1.2B | 5.4M | Real Estate |
+| 13 | **CEL** | CHAL GOLD FPO [CEL] | $1.46 | -63.5% | -79.4% | +2.8% | +2.9% | 3 | +2 | $251M | 150K | Basic Materials |
+| 14 | **APE** | EAGERS FPO [APE] | $15.22 | -45.8% | -54.6% | +3.1% | +3.4% | 3 | +3 | $4.3B | 1.2M | Consumer Cyclical |
+| 15 | **ASB** | AUSTAL LTD FPO [ASB] | $4.60 | -47.5% | -47.5% | +4.5% | +3.5% | 5 | +1 | $1.9B | 1.3M | Industrials |
+| 16 | **PLS** | PLSGROUP FPO [PLS] | $2.68 | -59.9% | -59.9% | +11.7% | -7.7% | 3 | +1 | $8.6B | 54.6M | Basic Materials |
+| 17 | **NXG** | NEXGEN CDI 1:1 [NXG] | $11.60 | -40.6% | -40.6% | +6.0% | +1.3% | 5 | +1 | $8.0B | 957K | Energy |
+| 18 | **MMI** | METROMININ FPO [MMI] | $0.99 | -44.6% | -47.6% | +4.7% | +13.8% | 5 | +1 | $307M | 282K | Basic Materials |
+| 19 | **CTD** | CORP TRAV FPO [CTD] | $4.40 | -72.6% | -82.5% | -7.4% | +49.4% | 3 | -1 | $611M | 919K | Consumer Cyclical |
+| 20 | **LTR** | LIONTOWN FPO [LTR] | $0.56 | -78.8% | -82.2% | +7.7% | -11.9% | 3 | +1 | $1.8B | 35.9M | Basic Materials |
 
 **Sector breakdown:**
-- Basic Materials: 9 (BRE, CYL, VUL, PNR, LTR, ELV, PLS, DVP, MPW)
+- Basic Materials: 7 (BRE, VUL, CYL, CEL, PLS, MMI, LTR)
 - Industrials: 2 (DRO, ASB)
 - Technology: 2 (OCL, PXA)
+- Energy: 2 (PDN, NXG)
+- Financial Services: 2 (MAF, ZIP)
 - Consumer Cyclical: 2 (APE, CTD)
 - Communication Services: 1 (TUA)
-- Energy: 1 (PDN)
-- Healthcare: 1 (SPL)
 - Consumer Defensive: 1 (IEL)
-- Financial Services: 1 (ZIP)
+- Real Estate: 1 (LLC)
 
 ---
 *Filters: min price $0.50, min mcap $100M, min vol 50,000. General information only. Not personal financial advice.*
