@@ -35,6 +35,8 @@ import logging
 from datetime import datetime
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 try:
     import requests
 except ImportError:
@@ -309,6 +311,8 @@ def format_slack(data: dict, momentum: list[dict], reversal: list[dict]) -> str:
     # ── Header ──
     parts.append(f":bar_chart: *ASX Momentum Digest — {scan_ts}*")
     parts.append("")
+    parts.append("_Paper-trading shortlist is in the markdown digest. Not a buy signal. Track 2 is information only._")
+    parts.append("")
     parts.append(
         f":mag: Scanned *{summary.get('scanned', '?')}* stocks  "
         f":arrow_up: *{flags.get('CU', 0)}* uptrends  "
@@ -344,8 +348,8 @@ def format_slack(data: dict, momentum: list[dict], reversal: list[dict]) -> str:
 
     # ── Track 2: Reversal (top 5) ──
     parts.append("")
-    parts.append(f"*:leftwards_arrow_with_hook: Reversal — Top {min(5, len(reversal))} of {len(reversal)} candidates*")
-    parts.append("_40%+ below 52wk high with positive recent segments. Run Reversal Signal Detector before entry._")
+    parts.append(f"*:leftwards_arrow_with_hook: Track 2 Reversal — information only — Top {min(5, len(reversal))} of {len(reversal)}*")
+    parts.append("_Information only. Not used for the paper-trading shortlist. 40%+ below 52wk high with positive recent segments._")
 
     for i, s in enumerate(reversal[:5]):
         seg = s.get("seg", {})
@@ -423,8 +427,8 @@ def format_claude(data: dict, momentum: list[dict], reversal: list[dict]) -> str
 
     # ── Reversal: full list as compact data ──
     parts.append("")
-    parts.append(f"*Track 2: Reversal Candidates ({len(reversal)})*")
-    parts.append("Run the Reversal Signal Detector on the top 3-5. Confirm genuine reversal vs dead-cat bounce.")
+    parts.append(f"*Track 2: Reversal Candidates — information only ({len(reversal)})*")
+    parts.append("Information only. Not used for the paper-trading shortlist.")
     parts.append("")
 
     for s in reversal[:10]:
@@ -471,6 +475,13 @@ def format_markdown(data: dict, momentum: list[dict], reversal: list[dict]) -> s
         f"**Lost Uptrends:** {flags.get('LU', 0)}"
     )
 
+    # Paper-trading shortlist sits above Track 1 / Track 2.
+    paper_md = data.get("_paper_markdown")
+    if paper_md:
+        parts.append("")
+        parts.append(paper_md.rstrip())
+        parts.append("")
+
     # Track 1: Momentum
     parts.append("")
     parts.append(f"## Track 1: Momentum Candidates ({len(momentum)})")
@@ -507,11 +518,11 @@ def format_markdown(data: dict, momentum: list[dict], reversal: list[dict]) -> s
 
     # Track 2: Reversal
     parts.append("")
-    parts.append(f"## Track 2: Reversal Candidates ({len(reversal)})")
+    parts.append(f"## Track 2: Reversal Candidates — information only ({len(reversal)})")
     parts.append("")
     parts.append(
-        "Stocks 40%+ below 52-week high but showing positive recent segments. "
-        "Not buy signals — candidates for Reversal Signal Detector analysis."
+        "Information only. Not used for the paper-trading shortlist and not a buy signal. "
+        "Stocks 40%+ below 52-week high but showing positive recent segments."
     )
     parts.append("")
 
@@ -614,6 +625,33 @@ def main():
 
     log.info(f"Momentum candidates: {len(momentum)}")
     log.info(f"Reversal candidates: {len(reversal)}")
+
+    paper_md = ""
+    try:
+        from paper_shortlist import (
+            build_paper_shortlist,
+            format_paper_markdown,
+            load_daily_bars,
+            write_paper_outputs,
+        )
+        output_dir = str(Path(SCAN_OUTPUT).parent)
+        fetch_earnings = os.environ.get("FETCH_EARNINGS", "true").lower() == "true"
+        paper = write_paper_outputs(SCAN_OUTPUT, output_dir, fetch_earnings=fetch_earnings)
+        paper_md = format_paper_markdown(paper)
+        data["_paper_markdown"] = paper_md
+        log.info(
+            f"Paper shortlist: eligible={paper.get('eligible_count')} "
+            f"shortlist={len(paper.get('shortlist') or [])} "
+            f"mcap_status={paper.get('market_cap_status')}"
+        )
+    except Exception as e:
+        log.error(f"Paper shortlist failed: {e}")
+        paper_md = (
+            "## Paper-trading shortlist\n\n"
+            "**PAPER-TRADING SHORTLIST ONLY. This is not a buy signal.**\n\n"
+            f"> Paper shortlist could not be built: {e}\n"
+        )
+        data["_paper_markdown"] = paper_md
 
     # Build the file/stdout output in the requested format
     if FORMAT == "markdown":

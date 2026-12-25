@@ -11,6 +11,7 @@ for stocks scoring 3+ or flagged as uptrend. All other stocks get
 summary stats only. This keeps the output under ~5MB for fast page loads.
 """
 
+import gzip
 import io
 import json
 import math
@@ -19,8 +20,17 @@ import sys
 import time
 import logging
 import random
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
+
+# Local modules live next to this file.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from market_cap import (  # noqa: E402
+    carry_forward_market_cap,
+    info_payload_is_usable,
+    market_cap_from_info,
+)
+from paper_config import BARS_SESSIONS_TO_KEEP, CARRY_FORWARD_MAX_AGE_DAYS  # noqa: E402
 
 try:
     import yfinance as yf
@@ -62,7 +72,8 @@ log = logging.getLogger("scan")
 # Ticker list
 # ---------------------------------------------------------------------------
 
-def fetch_asx_tickers() -> list[str]:
+def fetch_asx_directory() -> tuple[list[str], dict[str, dict]]:
+    """Return ASX tickers plus company name / GICS when the CSV provides them."""
     log.info("Fetching ASX ticker list...")
 
     urls = []
@@ -86,20 +97,39 @@ def fetch_asx_tickers() -> list[str]:
                 text = '\n'.join(lines[2:]) if len(lines) > 2 else text
             df = pd.read_csv(io.StringIO(text))
             code_col = [c for c in df.columns if 'code' in c.lower() or 'symbol' in c.lower()]
+            name_col = [c for c in df.columns if 'name' in c.lower() or 'company' in c.lower()]
+            gics_col = [c for c in df.columns if 'gics' in c.lower() or 'industry' in c.lower()]
             if code_col:
-                tickers = df[code_col[0]].dropna().str.strip().tolist()
-                tickers = [t for t in tickers if t and len(t) <= 5 and t.isalpha()]
+                directory = {}
+                tickers = []
+                for _, row in df.iterrows():
+                    code = str(row[code_col[0]]).strip() if pd.notna(row[code_col[0]]) else ""
+                    if not code or len(code) > 5 or not code.isalpha():
+                        continue
+                    tickers.append(code)
+                    directory[code] = {
+                        "asx_name": str(row[name_col[0]]).strip() if name_col and pd.notna(row[name_col[0]]) else "",
+                        "gics": str(row[gics_col[0]]).strip() if gics_col and pd.notna(row[gics_col[0]]) else "",
+                    }
                 log.info(f"Got {len(tickers)} tickers from {url.split('/')[2]}")
-                return tickers
+                return tickers, directory
         except Exception as e:
             log.warning(f"Failed: {url} — {e}")
 
     cache = Path("asx_tickers_cache.json")
     if cache.exists():
-        return json.loads(cache.read_text())
+        cached = json.loads(cache.read_text())
+        if isinstance(cached, dict) and "tickers" in cached:
+            return cached["tickers"], cached.get("directory", {})
+        return cached, {}
 
     log.error("Could not fetch ASX ticker list")
     sys.exit(1)
+
+
+def fetch_asx_tickers() -> list[str]:
+    tickers, _ = fetch_asx_directory()
+    return tickers
 
 
 # ---------------------------------------------------------------------------
@@ -324,34 +354,138 @@ def analyse_stock(ticker: str, close: pd.Series, volume: pd.Series | None) -> di
     return result
 
 
-def fetch_info_batch(tickers: list[str], results: dict) -> int:
-    """Fetch name/sector/market_cap for qualifying stocks (individual calls,
-    but only ~500 not 1654). Returns the number of tickers whose info could
-    not be retrieved. Note: name/sector live in the slow .info payload, so
-    fast_info alone can't replace this call."""
+def _apply_info_fields(result: dict, info: dict, last_price: float | None) -> None:
+    short = info.get("shortName") or info.get("longName")
+    if isinstance(short, str) and short.strip():
+        result["n"] = short.strip()
+    long_name = info.get("longName")
+    if isinstance(long_name, str) and long_name.strip():
+        result["nl"] = long_name.strip()
+    sector = info.get("sector")
+    if isinstance(sector, str) and sector.strip():
+        result["s"] = sector.strip()
+    quote_type = info.get("quoteType")
+    if isinstance(quote_type, str) and quote_type.strip():
+        result["qt"] = quote_type.strip()
+    cap, source = market_cap_from_info(info, last_price=last_price)
+    if cap is not None:
+        result["mc"] = cap
+        result["mc_src"] = source
+        result["mc_asof"] = datetime.now(timezone.utc).date().isoformat()
+        result["mc_known"] = True
+
+
+def fetch_info_batch(tickers: list[str], results: dict, previous: dict | None = None) -> dict:
+    """Fetch name/sector/market_cap/quote type for qualifying stocks.
+
+    Incomplete Yahoo payloads (truthy stubs with no name or market cap) are
+    treated as failures. Missing market caps may be reused from a recent
+    previous scan; reused values keep their as-of date and a carried_forward
+    label. Returns coverage counters rather than a single failure integer.
+    """
     log.info(f"Fetching info for {len(tickers)} qualifying stocks...")
     failures = 0
+    incomplete = 0
     done = 0
+    consecutive_bad = 0
+    yahoo_blocked = False
+    scan_ts = datetime.now(timezone.utc).isoformat()
+
     for t in tickers:
-        try:
-            info = yf.Ticker(f"{t}.AX").info
-            if not info:
-                raise ValueError("empty info payload")
-            if t in results:
-                results[t]["n"] = info.get("shortName", t)
-                results[t]["s"] = info.get("sector", "Unknown")
-                results[t]["mc"] = info.get("marketCap", 0)
-        except Exception as e:
-            failures += 1
-            log.debug(f"info fetch failed for {t}: {e}")
+        result = results.get(t)
+        if result is None:
+            continue
+        last_price = result.get("pr")
+        info = None
+        if not yahoo_blocked:
+            for attempt in range(1, 3):
+                try:
+                    info = yf.Ticker(f"{t}.AX").info
+                    if info_payload_is_usable(info):
+                        consecutive_bad = 0
+                        break
+                    incomplete += 1
+                    info = None
+                    log.debug(f"incomplete info payload for {t} (attempt {attempt})")
+                except Exception as e:
+                    info = None
+                    log.debug(f"info fetch failed for {t}: {e}")
+                time.sleep(0.4 * attempt)
+            if info is None:
+                failures += 1
+                consecutive_bad += 1
+                if consecutive_bad >= 25 and done < 40:
+                    yahoo_blocked = True
+                    log.error(
+                        "Yahoo company info looks unavailable "
+                        f"({consecutive_bad} consecutive incomplete/failed lookups). "
+                        "Remaining names will use labelled carry-forward values only."
+                    )
+            else:
+                _apply_info_fields(result, info, last_price)
+
+        if not result.get("mc"):
+            prev = (previous or {}).get(t)
+            if prev and not prev.get("mc_asof") and prev.get("mc"):
+                prev = {**prev, "scan_ts": prev.get("scan_ts")}
+            cap, asof, source = carry_forward_market_cap(
+                prev,
+                asof_now=datetime.now(timezone.utc),
+                max_age_days=CARRY_FORWARD_MAX_AGE_DAYS,
+            )
+            if cap is not None:
+                result["mc"] = cap
+                result["mc_src"] = source
+                result["mc_asof"] = asof
+                result["mc_known"] = True
+                if prev:
+                    if result.get("n") in (None, t) and prev.get("n"):
+                        result["n"] = prev["n"]
+                    if result.get("s") in (None, "", "Unknown") and prev.get("s"):
+                        result["s"] = prev["s"]
+                    if not result.get("qt") and prev.get("qt"):
+                        result["qt"] = prev["qt"]
+                    if not result.get("nl") and prev.get("nl"):
+                        result["nl"] = prev["nl"]
+
+        if not result.get("mc"):
+            result["mc"] = 0
+            result["mc_known"] = False
+            result["mc_src"] = None
+            result["mc_asof"] = None
+
         done += 1
         if done % 100 == 0:
-            log.info(f"Info: {done}/{len(tickers)} ({failures} failures so far)")
+            known = sum(1 for r in results.values() if r.get("mc"))
+            log.info(
+                f"Info: {done}/{len(tickers)} ({failures} failures, "
+                f"{incomplete} incomplete payloads, {known} known mcap so far)"
+            )
             time.sleep(1)  # Light throttle
-    if failures:
-        log.warning(f"Info unavailable for {failures}/{len(tickers)} stocks "
-                    f"(name/sector/mcap left as defaults)")
-    return failures
+
+    known = sum(1 for r in results.values() if r.get("mc"))
+    missing = len(results) - known
+    carried = sum(1 for r in results.values() if r.get("mc_src") == "carried_forward")
+    if failures or missing:
+        log.warning(
+            f"Info unavailable for {failures}/{len(tickers)} stocks; "
+            f"market cap known for {known}/{len(results)}, missing {missing}, "
+            f"carried forward {carried}"
+        )
+    if known == 0:
+        log.error(
+            "MARKET CAP DATA UNAVAILABLE: every scanned share has a blank market cap. "
+            "Paper-trading eligibility cannot apply the size test until this is fixed."
+        )
+    return {
+        "info_failures": failures,
+        "info_incomplete": incomplete,
+        "mcap_known": known,
+        "mcap_missing": missing,
+        "mcap_carried_forward": carried,
+        "yahoo_info_blocked": yahoo_blocked,
+        "scan_ts": scan_ts,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -366,7 +500,10 @@ def download_batch_with_retry(batch: list[str]):
             data = yf.download(
                 batch,
                 period=HISTORY_PERIOD,
-                auto_adjust=True,
+                # Keep Yahoo Close/High/Low/Open (split-adjusted, not dividend-adjusted)
+                # for paper-trading checks. Momentum scoring still uses Adj Close,
+                # which matches the previous auto_adjust=True Close series.
+                auto_adjust=False,
                 threads=True,
                 progress=False,
             )
@@ -381,20 +518,110 @@ def download_batch_with_retry(batch: list[str]):
     return None
 
 
-def run_scan(tickers: list[str]) -> tuple[list[dict], dict]:
+def _field_frame(data: pd.DataFrame, field: str, batch: list[str]) -> pd.DataFrame:
+    """Extract one Yahoo field as a ticker-column frame."""
+    if isinstance(data.columns, pd.MultiIndex):
+        level0 = data.columns.get_level_values(0)
+        if field in level0:
+            return data[field]
+        return pd.DataFrame()
+    if len(batch) == 1 and field in data.columns:
+        return pd.DataFrame({batch[0]: data[field]})
+    return pd.DataFrame()
+
+
+def _concat_field(store: pd.DataFrame, piece: pd.DataFrame) -> pd.DataFrame:
+    if piece is None or piece.empty:
+        return store
+    if store.empty:
+        return piece.copy()
+    return pd.concat([store, piece], axis=1)
+
+
+def write_daily_bars(path: str, frames: dict[str, pd.DataFrame], sessions: int = BARS_SESSIONS_TO_KEEP) -> None:
+    """Write a compact rolling OHLCV file. Split-adjusted, not dividend-adjusted."""
+    all_dates = set()
+    trimmed = {}
+    for ticker, frame in frames.items():
+        if frame is None or frame.empty:
+            continue
+        tail = frame.tail(sessions)
+        trimmed[ticker] = tail
+        all_dates.update(pd.Timestamp(d).strftime("%Y-%m-%d") for d in tail.index)
+    dates = sorted(all_dates)
+    tickers = {}
+    for ticker, frame in trimmed.items():
+        by_date = {
+            pd.Timestamp(idx).strftime("%Y-%m-%d"): row
+            for idx, row in frame.iterrows()
+        }
+        rows = []
+        for d in dates:
+            row = by_date.get(d)
+            if row is None:
+                rows.append([None, None, None, None, None])
+            else:
+                def _num(v, nd=4):
+                    if v is None or pd.isna(v):
+                        return None
+                    return round(float(v), nd)
+                vol = row.get("volume")
+                rows.append([
+                    _num(row.get("open")),
+                    _num(row.get("high")),
+                    _num(row.get("low")),
+                    _num(row.get("close")),
+                    None if vol is None or pd.isna(vol) else int(vol),
+                ])
+        tickers[ticker] = {
+            "o": [r[0] for r in rows],
+            "h": [r[1] for r in rows],
+            "l": [r[2] for r in rows],
+            "c": [r[3] for r in rows],
+            "v": [r[4] for r in rows],
+        }
+    payload = {
+        "basis": "yahoo_split_adjusted_no_dividend",
+        "basis_note": (
+            "Yahoo Close/High/Low/Open with auto_adjust=False. These prices are "
+            "split-adjusted and not dividend-adjusted. Momentum scores in the "
+            "snapshot still use dividend-and-split-adjusted closes."
+        ),
+        "sessions_kept": sessions,
+        "dates": dates,
+        "tickers": tickers,
+    }
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(path, "wt", encoding="utf-8") as f:
+        json.dump(payload, f, separators=(",", ":"))
+    size_mb = os.path.getsize(path) / 1024 / 1024
+    log.info(f"Wrote daily bars {path} ({size_mb:.2f} MB, {len(tickers)} tickers, {len(dates)} sessions)")
+
+
+def run_scan(
+    tickers: list[str],
+    directory: dict[str, dict] | None = None,
+    previous: dict | None = None,
+) -> tuple[list[dict], dict, dict[str, pd.DataFrame]]:
     total = len(tickers)
     download_batch = int(os.environ.get("DOWNLOAD_BATCH", "200"))
     log.info(f"Batch downloading {total} tickers in groups of {download_batch} ({HISTORY_PERIOD} history)...")
 
     t0 = time.time()
+    directory = directory or {}
 
     # Convert to Yahoo Finance format
     yf_tickers = [f"{t}.AX" for t in tickers]
 
     # Download all price data in large batches using yf.download()
+    all_adj_close = pd.DataFrame()
     all_close = pd.DataFrame()
+    all_open = pd.DataFrame()
+    all_high = pd.DataFrame()
+    all_low = pd.DataFrame()
     all_volume = pd.DataFrame()
     failed_batches = 0
+    empty_history = 0
 
     for batch_start in range(0, len(yf_tickers), download_batch):
         batch = yf_tickers[batch_start:batch_start + download_batch]
@@ -410,25 +637,23 @@ def run_scan(tickers: list[str]) -> tuple[list[dict], dict]:
             )
             failed_batches += 1
         else:
-            # yf.download returns MultiIndex columns (field, ticker) for multiple tickers
-            if isinstance(data.columns, pd.MultiIndex):
-                if 'Close' in data.columns.get_level_values(0):
-                    all_close = pd.concat([all_close, data['Close']], axis=1)
-                if 'Volume' in data.columns.get_level_values(0):
-                    all_volume = pd.concat([all_volume, data['Volume']], axis=1)
-            else:
-                # Single ticker returns flat columns
-                if len(batch) == 1 and 'Close' in data.columns:
-                    all_close[batch[0]] = data['Close']
-                    if 'Volume' in data.columns:
-                        all_volume[batch[0]] = data['Volume']
+            close_piece = _field_frame(data, "Close", batch)
+            adj_piece = _field_frame(data, "Adj Close", batch)
+            if adj_piece.empty:
+                adj_piece = close_piece
+            all_close = _concat_field(all_close, close_piece)
+            all_adj_close = _concat_field(all_adj_close, adj_piece)
+            all_open = _concat_field(all_open, _field_frame(data, "Open", batch))
+            all_high = _concat_field(all_high, _field_frame(data, "High", batch))
+            all_low = _concat_field(all_low, _field_frame(data, "Low", batch))
+            all_volume = _concat_field(all_volume, _field_frame(data, "Volume", batch))
 
         # Brief pause between download batches
         if batch_start + download_batch < len(yf_tickers):
             time.sleep(1)
 
     download_time = time.time() - t0
-    downloaded_count = len(all_close.columns)
+    downloaded_count = len(all_adj_close.columns) if not all_adj_close.empty else len(all_close.columns)
     not_downloaded = total - downloaded_count
     log.info(
         f"Downloaded {downloaded_count}/{total} tickers in {download_time:.0f}s "
@@ -440,16 +665,53 @@ def run_scan(tickers: list[str]) -> tuple[list[dict], dict]:
     results = {}
     filtered = 0
     errored = 0
+    bar_frames: dict[str, pd.DataFrame] = {}
 
-    for col in all_close.columns:
+    momentum_close = all_adj_close if not all_adj_close.empty else all_close
+    for col in momentum_close.columns:
         # col is like "PME.AX"
         ticker = col.replace(".AX", "") if isinstance(col, str) else str(col).replace(".AX", "")
-        close_series = all_close[col].dropna()
+        close_series = momentum_close[col].dropna()
         vol_series = all_volume[col].dropna() if col in all_volume.columns else None
+        split_close = all_close[col].dropna() if col in all_close.columns else pd.Series(dtype="float64")
+
+        if close_series.empty:
+            empty_history += 1
+            continue
+
+        ohlcv = pd.DataFrame({
+            "open": all_open[col] if col in all_open.columns else pd.NA,
+            "high": all_high[col] if col in all_high.columns else pd.NA,
+            "low": all_low[col] if col in all_low.columns else pd.NA,
+            "close": all_close[col] if col in all_close.columns else split_close,
+            "volume": all_volume[col] if col in all_volume.columns else pd.NA,
+        })
+        ohlcv = ohlcv.dropna(subset=["close"])
+        if not ohlcv.empty:
+            bar_frames[ticker] = ohlcv
 
         try:
             result = analyse_stock(ticker, close_series, vol_series)
             if result:
+                meta = directory.get(ticker, {})
+                result["an"] = meta.get("asx_name", "")
+                result["gics"] = meta.get("gics", "")
+                if not result.get("n") or result.get("n") == ticker:
+                    if meta.get("asx_name"):
+                        result["n"] = meta["asx_name"]
+                if (not result.get("s") or result.get("s") == "Unknown") and meta.get("gics"):
+                    # Keep Yahoo sector when present; GICS is a fallback label.
+                    if meta["gics"] not in ("Not Applic", "Class Pend"):
+                        result["s"] = meta["gics"]
+                if not ohlcv.empty:
+                    last = ohlcv.iloc[-1]
+                    result["ld"] = pd.Timestamp(ohlcv.index[-1]).strftime("%Y-%m-%d")
+                    result["o"] = None if pd.isna(last.get("open")) else round(float(last["open"]), 4)
+                    result["h"] = None if pd.isna(last.get("high")) else round(float(last["high"]), 4)
+                    result["l"] = None if pd.isna(last.get("low")) else round(float(last["low"]), 4)
+                    result["c"] = None if pd.isna(last.get("close")) else round(float(last["close"]), 4)
+                    result["v"] = None if pd.isna(last.get("volume")) else int(last["volume"])
+                    result["px_basis"] = "yahoo_split_adjusted_no_dividend"
                 results[ticker] = result
             else:
                 filtered += 1
@@ -461,15 +723,25 @@ def run_scan(tickers: list[str]) -> tuple[list[dict], dict]:
         log.warning(f"{errored} ticker(s) raised during analysis (excluded from results)")
     log.info(
         f"Analysis complete: {len(results)} passed, {filtered} filtered, "
-        f"{errored} errored, {not_downloaded} not downloaded"
+        f"{errored} errored, {not_downloaded} not downloaded, {empty_history} empty histories"
     )
 
     # Fetch info (name, sector, market cap) only for stocks that passed
-    # This uses individual API calls but only for ~500 stocks, not 1654
-    info_failures = 0
+    info_stats = {
+        "info_failures": 0,
+        "info_incomplete": 0,
+        "mcap_known": 0,
+        "mcap_missing": 0,
+        "mcap_carried_forward": 0,
+        "yahoo_info_blocked": False,
+    }
     fetch_info = os.environ.get("FETCH_INFO", "true").lower() == "true"
     if fetch_info and results:
-        info_failures = fetch_info_batch(list(results.keys()), results)
+        info_stats = fetch_info_batch(list(results.keys()), results, previous=previous)
+    else:
+        known = sum(1 for r in results.values() if r.get("mc"))
+        info_stats["mcap_known"] = known
+        info_stats["mcap_missing"] = len(results) - known
 
     elapsed = time.time() - t0
     log.info(f"Total scan time: {elapsed:.0f}s")
@@ -482,9 +754,17 @@ def run_scan(tickers: list[str]) -> tuple[list[dict], dict]:
         "not_downloaded": not_downloaded,
         "failed_batches": failed_batches,
         "analysis_errored": errored,
-        "info_failures": info_failures,
+        "empty_history": empty_history,
+        "info_failures": info_stats.get("info_failures", 0),
+        "info_incomplete": info_stats.get("info_incomplete", 0),
+        "mcap_known": info_stats.get("mcap_known", 0),
+        "mcap_missing": info_stats.get("mcap_missing", 0),
+        "mcap_carried_forward": info_stats.get("mcap_carried_forward", 0),
+        "yahoo_info_blocked": info_stats.get("yahoo_info_blocked", False),
+        "price_basis_momentum": "yahoo_dividend_and_split_adjusted",
+        "price_basis_daily_bars": "yahoo_split_adjusted_no_dividend",
     }
-    return result_list, stats
+    return result_list, stats, bar_frames
 
 
 # ---------------------------------------------------------------------------
@@ -495,7 +775,15 @@ def load_previous(output_path: str) -> dict | None:
     try:
         with open(output_path) as f:
             prev = json.load(f)
-        return {s["t"]: s for s in prev.get("stocks", [])}
+        scan_ts = prev.get("ts")
+        stocks = {}
+        for s in prev.get("stocks", []):
+            item = dict(s)
+            item.setdefault("scan_ts", scan_ts)
+            if not item.get("mc_asof") and scan_ts:
+                item["mc_asof"] = str(scan_ts)[:10]
+            stocks[s["t"]] = item
+        return stocks
     except Exception:
         return None
 
@@ -546,26 +834,33 @@ def build_output(results: list[dict], meta: dict) -> dict:
 # ---------------------------------------------------------------------------
 
 def main():
-    tickers = fetch_asx_tickers()
-    Path("asx_tickers_cache.json").write_text(json.dumps(tickers))
+    tickers, directory = fetch_asx_directory()
+    Path("asx_tickers_cache.json").write_text(json.dumps({"tickers": tickers, "directory": directory}))
 
     meta = {
         "total": len(tickers),
         "min_price": MIN_PRICE,
         "history": HISTORY_PERIOD,
         "start": datetime.now().isoformat(),
+        "price_basis_momentum": "yahoo_dividend_and_split_adjusted",
+        "price_basis_daily_bars": "yahoo_split_adjusted_no_dividend",
     }
 
     output_path = os.path.join(OUTPUT_DIR, "asx_momentum_data.json")
 
     prev = load_previous(output_path)
 
-    results, scan_stats = run_scan(tickers)
+    results, scan_stats, bar_frames = run_scan(tickers, directory=directory, previous=prev)
     results = add_comparison(results, prev)
 
     meta["end"] = datetime.now().isoformat()
     meta["passed"] = len(results)
     meta["coverage"] = scan_stats
+    if scan_stats.get("mcap_known", 0) == 0 and results:
+        meta["market_cap_status"] = "unavailable"
+        log.error("MARKET CAP DATA UNAVAILABLE for this scan")
+    else:
+        meta["market_cap_status"] = "ok"
 
     output = build_output(results, meta)
 
@@ -611,6 +906,9 @@ def main():
     with open(os.path.join(snapshot_dir, snap_name), "w") as f:
         json.dump(output, f, separators=(',', ':'), cls=NumpySafeEncoder)
     log.info(f"Snapshot: {snap_name}")
+
+    bars_path = os.path.join(OUTPUT_DIR, "daily_bars.json.gz")
+    write_daily_bars(bars_path, bar_frames)
 
     # Summary
     s = output["summary"]

@@ -38,7 +38,10 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies
-        run: pip install yfinance requests pandas numpy
+        run: pip install yfinance requests pandas numpy pytest
+
+      - name: Run unit tests
+        run: python -m pytest tests -q
 
       # ── Step 1: Full ASX Scan ──────────────────────────────────
       - name: Run ASX momentum scan
