@@ -73,6 +73,16 @@ class TestClassify:
         ok, reason = classify_security("STW", yahoo_name="SPDR 200 ETF UNITS [STW]", quote_type="ETF")
         assert not ok and reason == "etf"
 
+    def test_listed_fund_excluded_but_operating_investments_kept(self):
+        ok, reason = classify_security(
+            "LSF", asx_name="L1 LONG SHORT FUND LIMITED", gics="Not Applic", quote_type="EQUITY"
+        )
+        assert not ok and reason == "listed_investment_vehicle"
+        ok, reason = classify_security(
+            "PMV", asx_name="PREMIER INVESTMENTS LIMITED", gics="Consumer Discretionary Distribution & Retail", quote_type="EQUITY"
+        )
+        assert ok and reason is None
+
     def test_lic_excluded(self):
         ok, reason = classify_security(
             "AFI",
@@ -306,5 +316,20 @@ class TestShortlistIntegration:
             ],
         }
         paper = build_paper_shortlist(scan, _bars_payload({"LIVE": live, "OLD": stale}), fetch_earnings=False)
+        assert paper["exclusion_counts"].get("stale_or_suspended", 0) >= 1
+        assert paper["eligible_count"] == 1
+
+    def test_zero_volume_latest_session_is_stale(self):
+        live = _ohlcv_frame([10.0] * 252)
+        halted = _ohlcv_frame([10.0] * 252)
+        halted.iloc[-1, halted.columns.get_loc("volume")] = 0
+        scan = {
+            "ts": "2026-12-24T00:00:00",
+            "stocks": [
+                {"t": "LIVE", "n": "LIVE FPO", "s": "Materials", "mc": 500_000_000, "pr": 10, "f": [], "ts": 1, "v20": 1},
+                {"t": "HALT", "n": "HALT FPO", "s": "Materials", "mc": 500_000_000, "pr": 10, "f": [], "ts": 1, "v20": 1},
+            ],
+        }
+        paper = build_paper_shortlist(scan, _bars_payload({"LIVE": live, "HALT": halted}), fetch_earnings=False)
         assert paper["exclusion_counts"].get("stale_or_suspended", 0) >= 1
         assert paper["eligible_count"] == 1

@@ -221,6 +221,9 @@ def build_paper_shortlist(
         high = frame["high"] if "high" in frame else pd.Series(dtype="float64")
         price = float(close.iloc[-1])
         last_trade = close.index[-1]
+        last_volume = None
+        if not volume.empty and pd.notna(volume.iloc[-1]):
+            last_volume = float(volume.iloc[-1])
         mdv = median_dollar_volume(close, volume) if not volume.empty else None
         mc = stock.get("mc") or 0
         mc_known = bool(mc)
@@ -234,6 +237,9 @@ def build_paper_shortlist(
             last_trade_date=last_trade,
             latest_session=latest_session,
         )
+        if reason is None and (last_volume is None or last_volume <= 0):
+            # A latest-session bar with no volume is treated as no trade.
+            reason = "stale_or_suspended"
         reasons.append(reason)
         if reason is not None:
             continue

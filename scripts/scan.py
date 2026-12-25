@@ -72,49 +72,108 @@ log = logging.getLogger("scan")
 # Ticker list
 # ---------------------------------------------------------------------------
 
+def _parse_market_cap(value) -> float | None:
+    if value is None or (isinstance(value, float) and pd.isna(value)):
+        return None
+    text = str(value).strip().replace(",", "")
+    if not text or text in {"--", "-", "n/a", "N/A", "None"}:
+        return None
+    try:
+        cap = float(text)
+    except ValueError:
+        return None
+    if cap <= 0:
+        return None
+    return cap
+
+
+def _read_asx_table(url: str) -> pd.DataFrame | None:
+    resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
+    if resp.status_code != 200:
+        log.warning(f"ASX directory HTTP {resp.status_code} from {url.split('/')[2]}")
+        return None
+    text = resp.text
+    if "ASXListedCompanies" in url:
+        lines = text.strip().split('\n')
+        text = '\n'.join(lines[2:]) if len(lines) > 2 else text
+    return pd.read_csv(io.StringIO(text))
+
+
+def _directory_from_frame(df: pd.DataFrame) -> tuple[list[str], dict[str, dict]]:
+    code_col = [c for c in df.columns if 'code' in c.lower() or 'symbol' in c.lower()]
+    name_col = [c for c in df.columns if 'name' in c.lower() or 'company' in c.lower()]
+    gics_col = [c for c in df.columns if 'gics' in c.lower() or 'industry' in c.lower()]
+    mcap_col = [c for c in df.columns if 'market' in c.lower() and 'cap' in c.lower()]
+    tickers = []
+    directory = {}
+    if not code_col:
+        return tickers, directory
+    for _, row in df.iterrows():
+        code = str(row[code_col[0]]).strip() if pd.notna(row[code_col[0]]) else ""
+        if not code or len(code) > 5 or not code.isalpha():
+            continue
+        tickers.append(code)
+        directory[code] = {
+            "asx_name": str(row[name_col[0]]).strip() if name_col and pd.notna(row[name_col[0]]) else "",
+            "gics": str(row[gics_col[0]]).strip() if gics_col and pd.notna(row[gics_col[0]]) else "",
+            "market_cap": _parse_market_cap(row[mcap_col[0]]) if mcap_col else None,
+        }
+    return tickers, directory
+
+
 def fetch_asx_directory() -> tuple[list[str], dict[str, dict]]:
-    """Return ASX tickers plus company name / GICS when the CSV provides them."""
+    """Return ASX tickers plus company name, GICS, and market cap when available.
+
+    The public Markit directory file includes market cap and does not need a
+    token. The older ASX CSV is kept as the ticker-universe fallback so ETFs
+    and other listed lines still appear in Track 1 / Track 2.
+    """
     log.info("Fetching ASX ticker list...")
 
-    urls = []
+    csv_urls = ["https://www.asx.com.au/asx/research/ASXListedCompanies.csv"]
+    markit_urls = ["https://asx.api.markitdigital.com/asx-research/1.0/companies/directory/file"]
     if ASX_DIRECTORY_TOKEN:
-        urls.append(
+        markit_urls.insert(
+            0,
             "https://asx.api.markitdigital.com/asx-research/1.0/companies/"
-            f"directory/file?access_token={ASX_DIRECTORY_TOKEN}"
+            f"directory/file?access_token={ASX_DIRECTORY_TOKEN}",
         )
     else:
-        log.info("ASX_DIRECTORY_TOKEN not set — using ASX CSV fallback only")
-    urls.append("https://www.asx.com.au/asx/research/ASXListedCompanies.csv")
+        log.info("ASX_DIRECTORY_TOKEN not set — trying the public Markit directory file")
 
-    for url in urls:
+    tickers: list[str] = []
+    directory: dict[str, dict] = {}
+
+    for url in csv_urls + markit_urls:
         try:
-            resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
-            if resp.status_code != 200:
+            df = _read_asx_table(url)
+            if df is None:
                 continue
-            text = resp.text
-            if "ASXListedCompanies" in url:
-                lines = text.strip().split('\n')
-                text = '\n'.join(lines[2:]) if len(lines) > 2 else text
-            df = pd.read_csv(io.StringIO(text))
-            code_col = [c for c in df.columns if 'code' in c.lower() or 'symbol' in c.lower()]
-            name_col = [c for c in df.columns if 'name' in c.lower() or 'company' in c.lower()]
-            gics_col = [c for c in df.columns if 'gics' in c.lower() or 'industry' in c.lower()]
-            if code_col:
-                directory = {}
-                tickers = []
-                for _, row in df.iterrows():
-                    code = str(row[code_col[0]]).strip() if pd.notna(row[code_col[0]]) else ""
-                    if not code or len(code) > 5 or not code.isalpha():
-                        continue
-                    tickers.append(code)
-                    directory[code] = {
-                        "asx_name": str(row[name_col[0]]).strip() if name_col and pd.notna(row[name_col[0]]) else "",
-                        "gics": str(row[gics_col[0]]).strip() if gics_col and pd.notna(row[gics_col[0]]) else "",
-                    }
-                log.info(f"Got {len(tickers)} tickers from {url.split('/')[2]}")
-                return tickers, directory
+            got_tickers, got_dir = _directory_from_frame(df)
+            if not got_tickers:
+                continue
+            log.info(f"Got {len(got_tickers)} rows from {url.split('/')[2]}")
+            if not tickers:
+                tickers, directory = got_tickers, got_dir
+            else:
+                for code, meta in got_dir.items():
+                    current = directory.setdefault(code, {"asx_name": "", "gics": "", "market_cap": None})
+                    if meta.get("asx_name") and not current.get("asx_name"):
+                        current["asx_name"] = meta["asx_name"]
+                    if meta.get("gics") and not current.get("gics"):
+                        current["gics"] = meta["gics"]
+                    if meta.get("market_cap") and not current.get("market_cap"):
+                        current["market_cap"] = meta["market_cap"]
+                    if code not in tickers:
+                        tickers.append(code)
+                        directory[code] = meta
         except Exception as e:
             log.warning(f"Failed: {url} — {e}")
+
+    known_mc = sum(1 for meta in directory.values() if meta.get("market_cap"))
+    log.info(f"Directory market cap known for {known_mc}/{len(directory)} codes")
+    if tickers:
+        return tickers, directory
 
     cache = Path("asx_tickers_cache.json")
     if cache.exists():
@@ -368,7 +427,8 @@ def _apply_info_fields(result: dict, info: dict, last_price: float | None) -> No
     if isinstance(quote_type, str) and quote_type.strip():
         result["qt"] = quote_type.strip()
     cap, source = market_cap_from_info(info, last_price=last_price)
-    if cap is not None:
+    # Keep a known ASX directory value; Yahoo is a fallback, not a replacement.
+    if cap is not None and not result.get("mc"):
         result["mc"] = cap
         result["mc_src"] = source
         result["mc_asof"] = datetime.now(timezone.utc).date().isoformat()
@@ -398,9 +458,10 @@ def fetch_info_batch(tickers: list[str], results: dict, previous: dict | None = 
         last_price = result.get("pr")
         info = None
         if not yahoo_blocked:
+            ticker_obj = yf.Ticker(f"{t}.AX")
             for attempt in range(1, 3):
                 try:
-                    info = yf.Ticker(f"{t}.AX").info
+                    info = ticker_obj.info
                     if info_payload_is_usable(info):
                         consecutive_bad = 0
                         break
@@ -414,12 +475,38 @@ def fetch_info_batch(tickers: list[str], results: dict, previous: dict | None = 
             if info is None:
                 failures += 1
                 consecutive_bad += 1
+                # Chart-backed fallbacks still work when quoteSummary/crumb fails.
+                try:
+                    fi = ticker_obj.fast_info
+                    qt = getattr(fi, "quote_type", None)
+                    if qt and not result.get("qt"):
+                        result["qt"] = str(qt)
+                    if not result.get("mc"):
+                        fi_cap = getattr(fi, "market_cap", None)
+                        if fi_cap:
+                            result["mc"] = float(fi_cap)
+                            result["mc_src"] = "yahoo_fast_info"
+                            result["mc_asof"] = datetime.now(timezone.utc).date().isoformat()
+                            result["mc_known"] = True
+                except Exception as e:
+                    log.debug(f"fast_info fallback failed for {t}: {e}")
+                try:
+                    md = ticker_obj.history_metadata or {}
+                    if md.get("instrumentType") and not result.get("qt"):
+                        result["qt"] = md.get("instrumentType")
+                    if md.get("shortName") and result.get("n") in (None, t, result.get("an")):
+                        result["n"] = md.get("shortName")
+                    if md.get("longName") and not result.get("nl"):
+                        result["nl"] = md.get("longName")
+                except Exception as e:
+                    log.debug(f"history_metadata fallback failed for {t}: {e}")
                 if consecutive_bad >= 25 and done < 40:
                     yahoo_blocked = True
                     log.error(
                         "Yahoo company info looks unavailable "
                         f"({consecutive_bad} consecutive incomplete/failed lookups). "
-                        "Remaining names will use labelled carry-forward values only."
+                        "Market caps already loaded from the ASX directory are kept; "
+                        "remaining names will use directory, fast_info, or labelled carry-forward values."
                     )
             else:
                 _apply_info_fields(result, info, last_price)
@@ -462,6 +549,22 @@ def fetch_info_batch(tickers: list[str], results: dict, previous: dict | None = 
                 f"{incomplete} incomplete payloads, {known} known mcap so far)"
             )
             time.sleep(1)  # Light throttle
+
+    # Directory blanks such as SDF="--" can still be filled from chart-backed fast_info.
+    missing_caps = [t for t, r in results.items() if not r.get("mc")]
+    if missing_caps:
+        log.info(f"Trying fast_info market cap for {len(missing_caps)} names still missing a value...")
+        for t in missing_caps:
+            result = results[t]
+            try:
+                fi_cap = yf.Ticker(f"{t}.AX").fast_info.market_cap
+                if fi_cap:
+                    result["mc"] = float(fi_cap)
+                    result["mc_src"] = "yahoo_fast_info"
+                    result["mc_asof"] = datetime.now(timezone.utc).date().isoformat()
+                    result["mc_known"] = True
+            except Exception as e:
+                log.debug(f"fast_info market cap failed for {t}: {e}")
 
     known = sum(1 for r in results.values() if r.get("mc"))
     missing = len(results) - known
@@ -548,7 +651,7 @@ def write_daily_bars(path: str, frames: dict[str, pd.DataFrame], sessions: int =
         tail = frame.tail(sessions)
         trimmed[ticker] = tail
         all_dates.update(pd.Timestamp(d).strftime("%Y-%m-%d") for d in tail.index)
-    dates = sorted(all_dates)
+    dates = sorted(all_dates)[-sessions:]
     tickers = {}
     for ticker, frame in trimmed.items():
         by_date = {
@@ -653,7 +756,8 @@ def run_scan(
             time.sleep(1)
 
     download_time = time.time() - t0
-    downloaded_count = len(all_adj_close.columns) if not all_adj_close.empty else len(all_close.columns)
+    price_frame = all_adj_close if not all_adj_close.empty else all_close
+    downloaded_count = int(price_frame.notna().any().sum()) if not price_frame.empty else 0
     not_downloaded = total - downloaded_count
     log.info(
         f"Downloaded {downloaded_count}/{total} tickers in {download_time:.0f}s "
@@ -712,6 +816,12 @@ def run_scan(
                     result["c"] = None if pd.isna(last.get("close")) else round(float(last["close"]), 4)
                     result["v"] = None if pd.isna(last.get("volume")) else int(last["volume"])
                     result["px_basis"] = "yahoo_split_adjusted_no_dividend"
+                dir_cap = meta.get("market_cap")
+                if dir_cap:
+                    result["mc"] = float(dir_cap)
+                    result["mc_src"] = "asx_directory"
+                    result["mc_asof"] = datetime.now(timezone.utc).date().isoformat()
+                    result["mc_known"] = True
                 results[ticker] = result
             else:
                 filtered += 1

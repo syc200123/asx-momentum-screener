@@ -56,6 +56,8 @@ Eligible shares must be ordinary shares or ordinary CDIs, with known market cap 
 
 Entry checks use Yahoo prices that are split-adjusted and **not** dividend-adjusted. Track 1 / Track 2 momentum scores still use dividend-and-split-adjusted closes, so past scores stay comparable. Daily high, low, open, close and volume are stored in `docs/data/daily_bars.json.gz` (rolling, last 280 sessions) rather than inside each dated snapshot, because snapshots are already large and are committed to the repo.
 
+Market cap is taken first from the public ASX directory file. Yahoo `.info` is only a fallback, because that endpoint often returns a stub or an invalid-crumb error and used to store `0`. A blank market cap is not eligible. If a recent earlier value is reused, the snapshot stores its date and labels it `carried_forward`. If market caps are unavailable for a scan, the paper shortlist says so and does not emit an unfiltered list.
+
 Track 2 remains in the digest as **information only**. Thresholds live in `scripts/paper_config.py`.
 
 ## Screening Logic
