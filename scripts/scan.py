@@ -99,6 +99,11 @@ def _read_asx_table(url: str) -> pd.DataFrame | None:
     return pd.read_csv(io.StringIO(text))
 
 
+def is_listed_asx_code(code: str) -> bool:
+    """ASX codes are up to 5 characters and may include digits, e.g. A2M and 360."""
+    return bool(code) and len(code) <= 5 and code.isalnum()
+
+
 def _directory_from_frame(df: pd.DataFrame) -> tuple[list[str], dict[str, dict]]:
     code_col = [c for c in df.columns if 'code' in c.lower() or 'symbol' in c.lower()]
     name_col = [c for c in df.columns if 'name' in c.lower() or 'company' in c.lower()]
@@ -110,7 +115,7 @@ def _directory_from_frame(df: pd.DataFrame) -> tuple[list[str], dict[str, dict]]
         return tickers, directory
     for _, row in df.iterrows():
         code = str(row[code_col[0]]).strip() if pd.notna(row[code_col[0]]) else ""
-        if not code or len(code) > 5 or not code.isalpha():
+        if not is_listed_asx_code(code):
             continue
         tickers.append(code)
         directory[code] = {

@@ -34,6 +34,7 @@ from paper_rules import (  # noqa: E402
     sector_bucket,
 )
 from paper_shortlist import build_paper_shortlist  # noqa: E402
+from scan import _directory_from_frame, is_listed_asx_code  # noqa: E402
 
 
 def _dates(n: int, start: str = "2024-01-02") -> pd.DatetimeIndex:
@@ -58,6 +59,28 @@ def _eligible_kwargs(**overrides):
     )
     base.update(overrides)
     return base
+
+
+class TestAsxCodes:
+    def test_digit_codes_are_kept(self):
+        assert is_listed_asx_code("A2M")
+        assert is_listed_asx_code("360")
+        assert is_listed_asx_code("CBA")
+        assert not is_listed_asx_code("")
+        assert not is_listed_asx_code("TOOLONG")
+        assert not is_listed_asx_code("A2M.AX")
+
+    def test_directory_keeps_a2m_and_360(self):
+        df = pd.DataFrame(
+            {
+                "ASX code": ["A2M", "360", "CBA", "A2M.AX"],
+                "Company name": ["THE A2 MILK COMPANY LIMITED", "LIFE360 INC.", "COMMONWEALTH BANK", "bad"],
+                "GICS industry group": ["Food", "Software", "Banks", ""],
+            }
+        )
+        tickers, directory = _directory_from_frame(df)
+        assert tickers == ["A2M", "360", "CBA"]
+        assert "A2M" in directory and "360" in directory
 
 
 class TestClassify:
