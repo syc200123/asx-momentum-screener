@@ -1,0 +1,487 @@
+{
+  "generated": "2026-12-27T23:33:28.614001+00:00",
+  "scan_timestamp": "2026-12-27T23:33:02.210047",
+  "paper_trading_only": true,
+  "disclaimer": "PAPER-TRADING SHORTLIST ONLY. This is not a buy signal. Chart read, news and earnings checks are still manual.",
+  "manual_checks_remaining": [
+    "chart read",
+    "news and announcements",
+    "earnings",
+    "halt / suspension on the day"
+  ],
+  "thresholds": {
+    "min_market_cap_aud": 300000000,
+    "min_median_dollar_volume_aud": 1000000,
+    "min_price_aud": 0.5,
+    "shortlist_max": 20,
+    "shortlist_max_per_sector": 5
+  },
+  "price_basis": "yahoo_split_adjusted_no_dividend",
+  "market_cap_status": "ok",
+  "eligible_count": 179,
+  "known_market_cap_count": 634,
+  "exclusion_counts": {
+    "price_below_min": 763,
+    "eligible": 179,
+    "median_value_below_min": 165,
+    "listed_investment_vehicle": 31,
+    "etf": 13,
+    "insufficient_history_for_liquidity": 3,
+    "market_cap_below_min": 3
+  },
+  "signals": [
+    {
+      "code": "ASX",
+      "name": "ASX LIMITED",
+      "sector": "Financial Services",
+      "market_cap": 14406522260.0,
+      "market_cap_asof": "2026-12-27",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 41747197.985,
+      "price": 73.11,
+      "adv20": 55986377.599000014,
+      "entry_checks": [
+        "252-day new high"
+      ],
+      "near_252_high": true,
+      "on_track1": true,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "AVH",
+      "name": "AVITA MEDICAL INC.",
+      "sector": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "market_cap": 935395137.0,
+      "market_cap_asof": "2026-12-27",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 1477078.47,
+      "price": 5.89,
+      "adv20": 1793376.7210000004,
+      "entry_checks": [
+        "252-day new high"
+      ],
+      "near_252_high": true,
+      "on_track1": true,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "BSL",
+      "name": "BLUESCOPE STEEL LIMITED",
+      "sector": "Materials",
+      "market_cap": 15464133314.0,
+      "market_cap_asof": "2026-12-27",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 41100226.495,
+      "price": 35.38,
+      "adv20": 56479544.854499996,
+      "entry_checks": [
+        "252-day new high"
+      ],
+      "near_252_high": true,
+      "on_track1": false,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "CCP",
+      "name": "CREDIT CORP GROUP LIMITED",
+      "sector": "Financial Services",
+      "market_cap": 1072052982.0,
+      "market_cap_asof": "2026-12-27",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 2803559.2350000003,
+      "price": 15.86,
+      "adv20": 2817730.1135,
+      "entry_checks": [
+        "252-day new high"
+      ],
+      "near_252_high": true,
+      "on_track1": false,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "CQR",
+      "name": "CHARTER HALL RETAIL REIT",
+      "sector": "Equity Real Estate Investment Trusts (REITs)",
+      "market_cap": 2452788950.0,
+      "market_cap_asof": "2026-12-27",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 6390182.5,
+      "price": 4.26,
+      "adv20": 9139023.557,
+      "entry_checks": [
+        "252-day new high"
+      ],
+      "near_252_high": true,
+      "on_track1": false,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "CWY",
+      "name": "CLEANAWAY WASTE MANAGEMENT LIMITED",
+      "sector": "Commercial & Professional Services",
+      "market_cap": 6817119300.0,
+      "market_cap_asof": "2026-12-27",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 53929779.16,
+      "price": 3.04,
+      "adv20": 51165046.6675,
+      "entry_checks": [
+        "252-day new high"
+      ],
+      "near_252_high": true,
+      "on_track1": false,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "DTL",
+      "name": "DATA#3 LIMITED",
+      "sector": "Software & Services",
+      "market_cap": 2811920834.0,
+      "market_cap_asof": "2026-12-27",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 6457848.790000001,
+      "price": 18.4,
+      "adv20": 8378360.631500001,
+      "entry_checks": [
+        "252-day new high"
+      ],
+      "near_252_high": true,
+      "on_track1": true,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "GNG",
+      "name": "GR ENGINEERING SERVICES LIMITED",
+      "sector": "Materials",
+      "market_cap": 1619489828.0,
+      "market_cap_asof": "2026-12-27",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 3279413.375,
+      "price": 8.6,
+      "adv20": 5054708.6015,
+      "entry_checks": [
+        "252-day new high"
+      ],
+      "near_252_high": true,
+      "on_track1": false,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "MYX",
+      "name": "MAYNE PHARMA GROUP LIMITED",
+      "sector": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "market_cap": 555614401.0,
+      "market_cap_asof": "2026-12-27",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 1330238.1,
+      "price": 6.2,
+      "adv20": 2439591.016,
+      "entry_checks": [
+        "252-day new high"
+      ],
+      "near_252_high": true,
+      "on_track1": false,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    }
+  ],
+  "shortlist": [
+    {
+      "code": "BSL",
+      "name": "BLUESCOPE STEEL LIMITED",
+      "sector": "Materials",
+      "market_cap": 15464133314.0,
+      "market_cap_asof": "2026-12-27",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 41100226.495,
+      "price": 35.38,
+      "adv20": 56479544.854499996,
+      "entry_checks": [
+        "252-day new high"
+      ],
+      "near_252_high": true,
+      "on_track1": false,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "ASX",
+      "name": "ASX LIMITED",
+      "sector": "Financial Services",
+      "market_cap": 14406522260.0,
+      "market_cap_asof": "2026-12-27",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 41747197.985,
+      "price": 73.11,
+      "adv20": 55986377.599000014,
+      "entry_checks": [
+        "252-day new high"
+      ],
+      "near_252_high": true,
+      "on_track1": true,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "CWY",
+      "name": "CLEANAWAY WASTE MANAGEMENT LIMITED",
+      "sector": "Commercial & Professional Services",
+      "market_cap": 6817119300.0,
+      "market_cap_asof": "2026-12-27",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 53929779.16,
+      "price": 3.04,
+      "adv20": 51165046.6675,
+      "entry_checks": [
+        "252-day new high"
+      ],
+      "near_252_high": true,
+      "on_track1": false,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "CQR",
+      "name": "CHARTER HALL RETAIL REIT",
+      "sector": "Equity Real Estate Investment Trusts (REITs)",
+      "market_cap": 2452788950.0,
+      "market_cap_asof": "2026-12-27",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 6390182.5,
+      "price": 4.26,
+      "adv20": 9139023.557,
+      "entry_checks": [
+        "252-day new high"
+      ],
+      "near_252_high": true,
+      "on_track1": false,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "DTL",
+      "name": "DATA#3 LIMITED",
+      "sector": "Software & Services",
+      "market_cap": 2811920834.0,
+      "market_cap_asof": "2026-12-27",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 6457848.790000001,
+      "price": 18.4,
+      "adv20": 8378360.631500001,
+      "entry_checks": [
+        "252-day new high"
+      ],
+      "near_252_high": true,
+      "on_track1": true,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "GNG",
+      "name": "GR ENGINEERING SERVICES LIMITED",
+      "sector": "Materials",
+      "market_cap": 1619489828.0,
+      "market_cap_asof": "2026-12-27",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 3279413.375,
+      "price": 8.6,
+      "adv20": 5054708.6015,
+      "entry_checks": [
+        "252-day new high"
+      ],
+      "near_252_high": true,
+      "on_track1": false,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "CCP",
+      "name": "CREDIT CORP GROUP LIMITED",
+      "sector": "Financial Services",
+      "market_cap": 1072052982.0,
+      "market_cap_asof": "2026-12-27",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 2803559.2350000003,
+      "price": 15.86,
+      "adv20": 2817730.1135,
+      "entry_checks": [
+        "252-day new high"
+      ],
+      "near_252_high": true,
+      "on_track1": false,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "MYX",
+      "name": "MAYNE PHARMA GROUP LIMITED",
+      "sector": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "market_cap": 555614401.0,
+      "market_cap_asof": "2026-12-27",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 1330238.1,
+      "price": 6.2,
+      "adv20": 2439591.016,
+      "entry_checks": [
+        "252-day new high"
+      ],
+      "near_252_high": true,
+      "on_track1": false,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "AVH",
+      "name": "AVITA MEDICAL INC.",
+      "sector": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "market_cap": 935395137.0,
+      "market_cap_asof": "2026-12-27",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 1477078.47,
+      "price": 5.89,
+      "adv20": 1793376.7210000004,
+      "entry_checks": [
+        "252-day new high"
+      ],
+      "near_252_high": true,
+      "on_track1": true,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    }
+  ],
+  "failed_breakdown_log": [
+    {
+      "code": "360",
+      "name": "LIFE360 INC.",
+      "sector": "Software & Services",
+      "week_ending": "2026-12-18",
+      "week_low": 17.88,
+      "week_close": 19.43,
+      "prior_20w_low": 18.6,
+      "log_only": true
+    },
+    {
+      "code": "ALD",
+      "name": "AMPOL LIMITED",
+      "sector": "Energy",
+      "week_ending": "2026-12-18",
+      "week_low": 31.8,
+      "week_close": 33.56,
+      "prior_20w_low": 33.5,
+      "log_only": true
+    },
+    {
+      "code": "BC8",
+      "name": "BLACK CAT SYNDICATE LIMITED",
+      "sector": "Materials",
+      "week_ending": "2026-12-18",
+      "week_low": 0.4775,
+      "week_close": 0.525,
+      "prior_20w_low": 0.52,
+      "log_only": true
+    },
+    {
+      "code": "BRG",
+      "name": "BREVILLE GROUP LIMITED",
+      "sector": "Consumer Durables & Apparel",
+      "week_ending": "2026-12-18",
+      "week_low": 28.76,
+      "week_close": 29.87,
+      "prior_20w_low": 28.91,
+      "log_only": true
+    },
+    {
+      "code": "CHN",
+      "name": "CHALICE MINING LIMITED",
+      "sector": "Materials",
+      "week_ending": "2026-12-18",
+      "week_low": 0.855,
+      "week_close": 1.025,
+      "prior_20w_low": 0.8675,
+      "log_only": true
+    },
+    {
+      "code": "DVP",
+      "name": "DEVELOP GLOBAL LIMITED",
+      "sector": "Materials",
+      "week_ending": "2026-12-18",
+      "week_low": 2.18,
+      "week_close": 2.49,
+      "prior_20w_low": 2.27,
+      "log_only": true
+    },
+    {
+      "code": "EOS",
+      "name": "ELECTRO OPTIC SYSTEMS HOLDINGS LIMITED",
+      "sector": "Capital Goods",
+      "week_ending": "2026-12-18",
+      "week_low": 5.93,
+      "week_close": 6.62,
+      "prior_20w_low": 6.1,
+      "log_only": true
+    },
+    {
+      "code": "GDG",
+      "name": "GENERATION DEVELOPMENT GROUP LIMITED",
+      "sector": "Insurance",
+      "week_ending": "2026-12-18",
+      "week_low": 2.42,
+      "week_close": 2.55,
+      "prior_20w_low": 2.45,
+      "log_only": true
+    },
+    {
+      "code": "HLI",
+      "name": "HELIA GROUP LIMITED",
+      "sector": "Financial Services",
+      "week_ending": "2026-12-18",
+      "week_low": 4.41,
+      "week_close": 4.53,
+      "prior_20w_low": 4.52,
+      "log_only": true
+    },
+    {
+      "code": "KAR",
+      "name": "KAROON ENERGY LTD",
+      "sector": "Energy",
+      "week_ending": "2026-12-18",
+      "week_low": 1.355,
+      "week_close": 1.46,
+      "prior_20w_low": 1.38,
+      "log_only": true
+    },
+    {
+      "code": "MSB",
+      "name": "MESOBLAST LIMITED",
+      "sector": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "week_ending": "2026-12-18",
+      "week_low": 1.6,
+      "week_close": 1.73,
+      "prior_20w_low": 1.62,
+      "log_only": true
+    },
+    {
+      "code": "WES",
+      "name": "WESFARMERS LIMITED",
+      "sector": "Consumer Discretionary Distribution & Retail",
+      "week_ending": "2026-12-18",
+      "week_low": 71.65,
+      "week_close": 73.34,
+      "prior_20w_low": 71.875,
+      "log_only": true
+    }
+  ],
+  "notes": [
+    "7 market cap(s) were reused from an earlier scan and are labelled with their as-of date.",
+    "Scan coverage: 1157 downloaded, 912 not downloaded, 912 empty histories."
+  ],
+  "latest_session": "2026-12-24"
+}
