@@ -1,110 +1,105 @@
-# ASX Momentum Digest — 2026-12-29
+# ASX Momentum Digest — 2026-12-30
 
-**Scanned:** 2071 stocks | **Passed filters:** 980 | **Uptrends (CU):** 21 | **Accelerating:** 21 | **New Uptrends:** 8 | **Lost Uptrends:** 6
+**Scanned:** 2071 stocks | **Passed filters:** 1020 | **Uptrends (CU):** 24 | **Accelerating:** 14 | **New Uptrends:** 7 | **Lost Uptrends:** 4
 
-## Paper-trading shortlist — 2026-12-29
+## Paper-trading shortlist — 2026-12-30
 
 **PAPER-TRADING SHORTLIST ONLY. This is not a buy signal. Chart read, news and earnings checks are still manual.**
 
 Chart read, news and earnings checks are still manual. Being eligible or shortlisted never triggers a buy.
 
-**Latest session:** 2026-12-29 | **Eligible shares:** 269 | **Known market cap:** 940 | **Signals:** 24 | **Shortlist:** 20 (max 20, max 5 per sector)
+**Latest session:** 2026-12-30 | **Eligible shares:** 281 | **Known market cap:** 983 | **Signals:** 21 | **Shortlist:** 20 (max 20, max 5 per sector)
 
 **Market cap status:** ok
 
 **Price basis for entry checks:** yahoo_split_adjusted_no_dividend
 
-> 18 market cap(s) were reused from an earlier scan and are labelled with their as-of date.
+> 22 market cap(s) were reused from an earlier scan and are labelled with their as-of date.
 
-> Scan coverage: 1768 downloaded, 303 not downloaded, 303 empty histories.
+> Scan coverage: 1833 downloaded, 238 not downloaded, 238 empty histories.
 
 **Eligibility exclusion counts:**
 
-- price_below_min: 1148
-- eligible: 269
-- median_value_below_min: 209
-- listed_investment_vehicle: 55
-- stale_or_suspended: 52
+- price_below_min: 1184
+- eligible: 281
+- median_value_below_min: 183
+- stale_or_suspended: 95
+- listed_investment_vehicle: 57
 - etf: 26
-- insufficient_history_for_liquidity: 4
-- market_cap_below_min: 3
-- unknown_market_cap: 2
+- insufficient_history_for_liquidity: 5
+- market_cap_below_min: 2
 
 ### Shortlist (20)
 
 | Date | Code | Name | Sector | Market cap | Median daily value | Entry check | Near-high tag | Track 1 tag | Next earnings date |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-12-29 | **QBE** | QBE INSURANCE GROUP LIMITED | Insurance | $43.2B | $92.62M | 252-day new high | yes | no | not available |
-| 2026-12-29 | **ALL** | ARISTOCRAT LEISURE LIMITED | Consumer Services | $41.5B | $94.53M | 252-day new high | yes | no | not available |
-| 2026-12-29 | **COL** | COLES GROUP LIMITED. | Consumer Staples Distribution & Retail | $32.6B | $61.37M | 252-day new high | yes | no | not available |
-| 2026-12-29 | **CPU** | COMPUTERSHARE LIMITED. | Commercial & Professional Services | $29.5B | $64.75M | 252-day new high | yes | yes | not available |
-| 2026-12-29 | **SUN** | SUNCORP GROUP LIMITED | Insurance | $23.0B | $51.07M | 252-day new high | yes | yes | not available |
-| 2026-12-29 | **BSL** | BLUESCOPE STEEL LIMITED | Materials | $15.5B | $41.10M | 252-day new high | yes | no | not available |
-| 2026-12-29 | **IAG** | INSURANCE AUSTRALIA GROUP LI | Insurance | $22.2B | $42.07M | 252-day new high | yes | yes | not available |
-| 2026-12-29 | **ASX** | ASX LIMITED | Financial Services | $14.4B | $41.75M | 252-day new high | yes | yes | not available |
-| 2026-12-29 | **MPL** | MEDIBANK PRIVATE LIMITED | Insurance | $15.0B | $40.42M | 252-day new high | yes | no | not available |
-| 2026-12-29 | **RHC** | RAMSAY HEALTH CARE LIMITED | Health Care Equipment & Services | $13.2B | $34.63M | 252-day new high | yes | no | not available |
-| 2026-12-29 | **CDA** | CODAN LIMITED | Technology Hardware & Equipment | $13.0B | $35.79M | 252-day new high | yes | no | not available |
-| 2026-12-29 | **CWY** | CLEANAWAY WASTE MANAGEMENT L | Commercial & Professional Services | $6.8B | $53.93M | 252-day new high | yes | no | not available |
-| 2026-12-29 | **SOL** | WASHINGTON H. SOUL PATTINSON | Financial Services | $18.8B | $24.36M | 252-day new high | yes | yes | not available |
-| 2026-12-29 | **TWE** | TREASURY WINE ESTATES LIMITE | Food, Beverage & Tobacco | $5.5B | $14.79M | 252-day new high | yes | no | not available |
-| 2026-12-29 | **MAQ** | MACQUARIE TECHNOLOGY GROUP L | Software & Services | $2.0B | $1.99M | 252-day new high | yes | no | not available |
-| 2026-12-29 | **RGN** | REGION GROUP | Equity Real Estate Investment Trusts (REITs) | $2.8B | $6.67M | 252-day new high | yes | no | not available |
-| 2026-12-29 | **DTL** | DATA#3 LIMITED | Software & Services | $2.9B | $6.32M | 252-day new high | yes | yes | not available |
-| 2026-12-29 | **BVS** | BRAVURA SOLUTIONS LIMITED. | Software & Services | $1.8B | $3.29M | 252-day new high | yes | no | not available |
-| 2026-12-29 | **GNP** | GENUSPLUS GROUP LTD | Capital Goods | $2.2B | $4.97M | 252-day new high | yes | no | not available |
-| 2026-12-29 | **BGA** | BEGA CHEESE LIMITED | Food, Beverage & Tobacco | $2.1B | $3.93M | 252-day new high | yes | no | not available |
+| 2026-12-30 | **ALL** | ARISTOCRAT LEISURE LIMITED | Consumer Services | $42.0B | $94.53M | 252-day new high | yes | no | not available |
+| 2026-12-30 | **QBE** | QBE INSURANCE GROUP LIMITED | Insurance | $43.9B | $92.62M | 252-day new high | yes | no | not available |
+| 2026-12-30 | **COL** | COLES GROUP LIMITED. | Consumer Staples Distribution & Retail | $32.9B | $61.37M | 252-day new high | yes | no | not available |
+| 2026-12-30 | **CPU** | COMPUTERSHARE LIMITED. | Commercial & Professional Services | $29.7B | $64.75M | 252-day new high | yes | yes | not available |
+| 2026-12-30 | **BSL** | BLUESCOPE STEEL LIMITED | Materials | $15.6B | $41.10M | 252-day new high | yes | yes | not available |
+| 2026-12-30 | **IAG** | INSURANCE AUSTRALIA GROUP LI | Insurance | $22.4B | $42.07M | 252-day new high | yes | yes | not available |
+| 2026-12-30 | **ASX** | ASX LIMITED | Financial Services | $14.7B | $41.75M | 252-day new high | yes | yes | not available |
+| 2026-12-30 | **MPL** | MEDIBANK PRIVATE LIMITED | Insurance | $15.2B | $40.42M | 252-day new high | yes | no | not available |
+| 2026-12-30 | **CWY** | CLEANAWAY WASTE MANAGEMENT L | Commercial & Professional Services | $6.8B | $53.93M | 252-day new high | yes | no | not available |
+| 2026-12-30 | **TPG** | TPG TELECOM LIMITED. | Telecommunication Services | $8.6B | $11.11M | 252-day new high | yes | no | not available |
+| 2026-12-30 | **RMS** | RAMELIUS RESOURCES LIMITED | Materials | $7.3B | $25.44M | first pullback to 20-day average | no | no | not available |
+| 2026-12-30 | **TWE** | TREASURY WINE ESTATES LIMITE | Food, Beverage & Tobacco | $5.5B | $14.79M | 252-day new high | yes | no | not available |
+| 2026-12-30 | **AUB** | AUB GROUP LIMITED | Insurance | $4.4B | $11.01M | 252-day new high | yes | no | not available |
+| 2026-12-30 | **MAQ** | MACQUARIE TECHNOLOGY GROUP L | Software & Services | $2.0B | $1.99M | 252-day new high | yes | no | not available |
+| 2026-12-30 | **DTL** | DATA#3 LIMITED | Software & Services | $2.9B | $6.26M | 252-day new high | yes | yes | not available |
+| 2026-12-30 | **CYL** | CATALYST METALS LIMITED | Materials | $1.3B | $6.35M | first pullback to 20-day average | no | no | not available |
+| 2026-12-30 | **BGA** | BEGA CHEESE LIMITED | Food, Beverage & Tobacco | $2.1B | $3.93M | 252-day new high | yes | no | not available |
+| 2026-12-30 | **PWH** | PWR HOLDINGS LIMITED | Automobiles & Components | $1.4B | $1.95M | 252-day new high | yes | yes | not available |
+| 2026-12-30 | **CCP** | CREDIT CORP GROUP LIMITED | Financial Services | $1.1B | $2.80M | 252-day new high | yes | no | not available |
+| 2026-12-30 | **AVH** | AVITA MEDICAL INC. | Pharmaceuticals, Biotechnology & Life Sciences | $959M | $1.48M | 252-day new high | yes | yes | not available |
 
-### Weekly failed breakdowns — log only (0)
+### Weekly failed breakdowns — log only (1)
 
 These are not shortlist entries and do not count towards the paper portfolio. A completed week's low was below the lowest low of the prior 20 completed weeks, and that week's close finished back above that level.
 
-None logged.
+| Code | Name | Sector | Week ending | Week low | Week close | Prior 20-week low |
+|---|---|---|---|---|---|---|
+| **TAH** | TABCORP HOLDINGS LIMITED | Consumer Services | 2026-12-25 | 0.7500 | 0.7650 | 0.7550 |
 
 *Paper trading only. Not personal financial advice. Track 2 below is information only and is not used for this shortlist.*
 
 
-## Track 1: Momentum Candidates (20)
+## Track 1: Momentum Candidates (17)
 
 Stocks in continuous uptrend (CU), accelerating (AC), or newly entering uptrend (NU). Ranked by composite momentum score.
 
 | # | Ticker | Name | Price | Score | Flags | 1W | 1M | 3M | 6M | 1Y | From 52wH | MCap | Vol(20d) | Sector |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **HAV** | HAVILAH RESOURCES LIMITED | $0.84 | 8 | Uptrend, Ext.Uptrend, NewUptrend | +1.2% | +8.4% | +0.7% | +2.0% | +27.1% | -1.7% | $300M | 288K | Materials |
-| 2 | **IVV** | ISHARES S&P 500 ETF | $75.82 | 8 | Uptrend, Ext.Uptrend, NewUptrend | +0.5% | +3.3% | +0.3% | +1.3% | +5.7% | +0.0% | — | 364K | Unknown |
-| 3 | **AVH** | AVITA MEDICAL INC. | $5.99 | 7 | Uptrend | +2.9% | +22.8% | +42.3% | +177.5% | +13.2% | +0.0% | $945M | 337K | Pharmaceuticals, Biotechnology & Life Sciences |
-| 4 | **CGF** | CHALLENGER LIMITED | $11.87 | 7 | Uptrend, NewUptrend | +0.6% | +0.8% | +14.8% | +3.8% | +7.7% | -3.5% | $7.9B | 2.1M | Financial Services |
-| 5 | **IAG** | INSURANCE AUSTRALIA GROUP | $9.56 | 7 | Uptrend, NewUptrend | +2.5% | +2.9% | +13.9% | +1.0% | +4.1% | +0.0% | $22.2B | 6.0M | Insurance |
-| 6 | **MVW** | VANECK AUSTRALIAN EQUAL W | $41.79 | 8 | Uptrend, Ext.Uptrend, Accelerating | +2.3% | +3.0% | +2.0% | +2.3% | +1.8% | +0.0% | — | 81K | Unknown |
-| 7 | **CPU** | COMPUTERSHARE LIMITED. | $51.32 | 8 | Uptrend, Ext.Uptrend | +1.5% | +7.7% | +15.5% | +7.9% | +13.9% | +0.0% | $29.5B | 1.9M | Commercial & Professional Services |
-| 8 | **DTL** | DATA#3 LIMITED | $18.54 | 7 | Uptrend | +3.3% | +26.2% | +29.1% | +13.7% | +11.2% | +0.0% | $2.9B | 511K | Software & Services |
-| 9 | **MND** | MONADELPHOUS GROUP LIMITE | $34.74 | 7 | Uptrend, NewUptrend | +2.2% | +9.3% | +1.9% | +0.5% | +18.7% | -1.8% | $3.5B | 203K | Capital Goods |
-| 10 | **STW** | STATE STREET SPDR S&P/ASX | $81.43 | 8 | Uptrend, Ext.Uptrend | +2.2% | +0.6% | +1.8% | +0.5% | +2.3% | -0.8% | — | 120K | Unknown |
-| 11 | **ASX** | ASX LIMITED | $74.35 | 6 | Uptrend, Accelerating | +3.2% | +7.6% | +16.5% | +9.9% | +5.4% | +0.0% | $14.4B | 775K | Financial Services |
-| 12 | **SOL** | WASHINGTON H. SOUL PATTIN | $50.01 | 8 | Uptrend, Ext.Uptrend | +1.9% | +5.3% | +0.6% | +1.7% | +26.7% | +0.0% | $18.8B | 587K | Financial Services |
-| 13 | **ARG** | ARGO INVESTMENTS LIMITED | $9.61 | 7 | Uptrend, Ext.Uptrend | +1.3% | +1.9% | +2.2% | +0.2% | +3.6% | -0.9% | $7.2B | 266K | Unknown |
-| 14 | **SUN** | SUNCORP GROUP LIMITED | $21.93 | 7 | Uptrend | +2.8% | +3.6% | +8.0% | +2.0% | +10.8% | +0.0% | $23.0B | 2.9M | Insurance |
-| 15 | **MSV** | MITCHELL SERVICES LIMITED | $0.71 | 7 | Uptrend | +1.0% | +19.5% | +7.3% | +17.9% | +54.1% | -3.8% | $151M | 747K | Materials |
-| 16 | **PWH** | PWR HOLDINGS LIMITED | $13.67 | 6 | Uptrend | +1.8% | +15.3% | +15.6% | +27.1% | +4.4% | -0.2% | $1.4B | 229K | Automobiles & Components |
-| 17 | **LOV** | LOVISA HOLDINGS LIMITED | $28.69 | 6 | Accelerating | +2.0% | +4.5% | +10.1% | +5.1% | -17.2% | -10.1% | $3.1B | 243K | Consumer Discretionary Distribution & Retail |
-| 18 | **STO** | SANTOS LIMITED | $9.65 | 6 | Uptrend | +2.5% | +7.9% | +2.7% | +20.1% | +22.5% | -4.5% | $31.1B | 30.4M | Energy |
-| 19 | **DXS** | DEXUS | $6.57 | 5 | Accelerating | +2.7% | +6.3% | +8.1% | +3.0% | -19.5% | -3.0% | $7.0B | 4.5M | Equity Real Estate Investment Trusts (REITs) |
-| 20 | **PFP** | PROPEL FUNERAL PARTNERS L | $2.89 | 5 | Accelerating | +0.7% | +0.7% | +1.4% | -8.3% | -36.3% | -40.2% | $403M | 321K | Consumer Services |
+| 1 | **QOZ** | BETASHARES AUSTRALIA 200  | $19.84 | 8 | Uptrend, Ext.Uptrend, NewUptrend | +1.1% | +0.2% | +0.8% | +4.0% | +5.7% | -1.8% | — | 129K | Unknown |
+| 2 | **AVH** | AVITA MEDICAL INC. | $6.09 | 7 | Uptrend | +4.5% | +20.7% | +41.2% | +192.3% | +12.0% | +0.0% | $959M | 346K | Pharmaceuticals, Biotechnology & Life Sciences |
+| 3 | **MVW** | VANECK AUSTRALIAN EQUAL W | $41.76 | 8 | Uptrend, Ext.Uptrend, Accelerating | +1.0% | +3.2% | +3.5% | +2.0% | +1.5% | -0.2% | — | 71K | Unknown |
+| 4 | **CPU** | COMPUTERSHARE LIMITED. | $51.59 | 8 | Uptrend, Ext.Uptrend | +1.0% | +6.2% | +18.0% | +7.1% | +14.7% | +0.0% | $29.7B | 1.7M | Commercial & Professional Services |
+| 5 | **BSL** | BLUESCOPE STEEL LIMITED | $35.67 | 7 | Uptrend, NewUptrend | +1.1% | +7.9% | +7.6% | +1.3% | +37.3% | +0.0% | $15.6B | 1.6M | Materials |
+| 6 | **DTL** | DATA#3 LIMITED | $18.54 | 7 | Uptrend | +2.3% | +25.7% | +29.8% | +19.9% | +6.7% | +0.0% | $2.9B | 485K | Software & Services |
+| 7 | **STW** | STATE STREET SPDR S&P/ASX | $80.61 | 8 | Uptrend, Ext.Uptrend | +0.2% | +0.5% | +2.0% | +1.9% | +1.6% | -1.8% | — | 116K | Unknown |
+| 8 | **IVV** | ISHARES S&P 500 ETF | $75.56 | 8 | Uptrend, Ext.Uptrend | +0.8% | +1.7% | +0.7% | +1.8% | +5.8% | -0.5% | — | 354K | Unknown |
+| 9 | **SUN** | SUNCORP GROUP LIMITED | $21.98 | 7 | Uptrend, Accelerating | +1.6% | +2.6% | +5.6% | +7.4% | +9.4% | -0.1% | $23.3B | 2.5M | Insurance |
+| 10 | **IAG** | INSURANCE AUSTRALIA GROUP | $9.60 | 7 | Uptrend | +1.7% | +1.8% | +16.8% | +1.3% | +2.5% | +0.0% | $22.4B | 5.5M | Insurance |
+| 11 | **CGF** | CHALLENGER LIMITED | $11.88 | 7 | Uptrend | +1.0% | +0.5% | +15.2% | +0.9% | +10.4% | -3.4% | $8.0B | 1.8M | Financial Services |
+| 12 | **ARG** | ARGO INVESTMENTS LIMITED | $9.57 | 7 | Uptrend, Ext.Uptrend | +0.4% | +1.0% | +2.6% | +2.7% | +2.6% | -1.3% | $7.2B | 256K | Unknown |
+| 13 | **MSV** | MITCHELL SERVICES LIMITED | $0.71 | 7 | Uptrend | +2.1% | +16.7% | +11.1% | +12.3% | +58.8% | -3.4% | $153M | 748K | Materials |
+| 14 | **PWH** | PWR HOLDINGS LIMITED | $13.79 | 6 | Uptrend | +2.1% | +11.0% | +19.8% | +25.1% | +6.2% | +0.0% | $1.4B | 213K | Automobiles & Components |
+| 15 | **ASX** | ASX LIMITED | $74.39 | 6 | Uptrend | +1.9% | +7.9% | +15.5% | +12.4% | +4.7% | +0.0% | $14.7B | 713K | Financial Services |
+| 16 | **MND** | MONADELPHOUS GROUP LIMITE | $34.72 | 7 | Uptrend | +2.1% | +6.4% | +3.3% | +1.3% | +18.6% | -1.9% | $3.5B | 198K | Capital Goods |
+| 17 | **STO** | SANTOS LIMITED | $9.75 | 6 | Uptrend | +1.5% | +11.1% | +0.3% | +22.2% | +20.2% | -3.5% | $31.4B | 29.7M | Energy |
 
 **Sector breakdown:**
-- Unknown: 4 (IVV, MVW, STW, ARG)
-- Financial Services: 3 (CGF, ASX, SOL)
-- Materials: 2 (HAV, MSV)
-- Insurance: 2 (IAG, SUN)
+- Unknown: 5 (QOZ, MVW, STW, IVV, ARG)
+- Materials: 2 (BSL, MSV)
+- Insurance: 2 (SUN, IAG)
+- Financial Services: 2 (CGF, ASX)
 - Pharmaceuticals, Biotechnology & Life Sciences: 1 (AVH)
 - Commercial & Professional Services: 1 (CPU)
 - Software & Services: 1 (DTL)
-- Capital Goods: 1 (MND)
 - Automobiles & Components: 1 (PWH)
-- Consumer Discretionary Distribution & Retail: 1 (LOV)
+- Capital Goods: 1 (MND)
 - Energy: 1 (STO)
-- Equity Real Estate Investment Trusts (REITs): 1 (DXS)
-- Consumer Services: 1 (PFP)
 
 ## Track 2: Reversal Candidates — information only (20)
 
@@ -112,38 +107,40 @@ Information only. Not used for the paper-trading shortlist and not a buy signal.
 
 | # | Ticker | Name | Price | From 52wH | From 5yH | 1W | 1M | Score | Wk Streak | MCap | Vol(20d) | Sector |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **VUL** | VULCAN ENERGY RESOURCES L | $1.65 | -66.4% | -84.8% | +19.2% | +36.0% | 3 | +3 | $728M | 6.4M | Materials |
-| 2 | **DRO** | DRONESHIELD LIMITED | $1.62 | -65.8% | -75.4% | +3.2% | +40.2% | 5 | +3 | $1.4B | 9.4M | Capital Goods |
-| 3 | **BRE** | BRAZILIAN RARE EARTHS LIM | $2.44 | -63.2% | -63.2% | +16.0% | +8.8% | 5 | +3 | $658M | 1.7M | Materials |
-| 4 | **IPX** | IPERIONX LIMITED | $1.98 | -76.3% | -78.2% | +9.5% | +4.3% | 4 | +2 | $685M | 3.2M | Materials |
-| 5 | **MAF** | MA FINANCIAL GROUP LIMITE | $5.13 | -53.5% | -53.5% | +4.5% | +11.3% | 4 | +3 | $1.0B | 389K | Financial Services |
-| 6 | **LLC** | LENDLEASE GROUP | $1.78 | -63.6% | -83.1% | +1.4% | +11.7% | 2 | -1 | $1.3B | 4.3M | Real Estate Management & Development |
-| 7 | **APE** | EAGERS AUTOMOTIVE LIMITED | $15.88 | -43.5% | -52.6% | +2.0% | +9.9% | 4 | +5 | $4.4B | 972K | Consumer Discretionary Distribution & Retail |
-| 8 | **CYL** | CATALYST METALS LIMITED | $4.89 | -49.3% | -49.3% | +2.1% | +17.7% | 5 | -1 | $1.3B | 1.4M | Materials |
-| 9 | **DYL** | DEEP YELLOW LIMITED | $0.75 | -74.2% | -74.2% | +0.3% | +10.3% | 5 | -2 | $751M | 11.9M | Energy |
-| 10 | **CHN** | CHALICE MINING LIMITED | $1.05 | -60.1% | -89.1% | +2.9% | +5.2% | 4 | +3 | $408M | 1.8M | Materials |
-| 11 | **ELV** | ELEVRA LITHIUM LIMITED | $3.31 | -76.0% | -94.2% | +0.8% | +6.8% | 4 | -1 | $669M | 3.2M | Materials |
-| 12 | **OCL** | OBJECTIVE CORPORATION LIM | $7.77 | -52.5% | -64.8% | -1.0% | +35.3% | 3 | +5 | $715M | 88K | Software & Services |
-| 13 | **PXA** | PEXA GROUP LIMITED | $7.14 | -55.1% | -64.9% | +0.4% | +10.1% | 4 | -2 | $1.3B | 775K | Real Estate Management & Development |
-| 14 | **PLS** | PLS GROUP LIMITED | $2.77 | -58.5% | -58.5% | +1.6% | +3.4% | 5 | -1 | $9.2B | 50.4M | Materials |
-| 15 | **CEL** | CHALLENGER GOLD LIMITED | $1.46 | -63.6% | -79.5% | +4.7% | +3.0% | 3 | -2 | $251M | 138K | Materials |
-| 16 | **KCN** | KINGSGATE CONSOLIDATED LI | $4.23 | -40.0% | -40.0% | +2.2% | +6.4% | 4 | -1 | $1.1B | 1.1M | Materials |
-| 17 | **SLX** | SILEX SYSTEMS LIMITED | $3.12 | -68.0% | -70.2% | -2.6% | +23.0% | 4 | -2 | $889M | 2.3M | Capital Goods |
-| 18 | **FML** | FOCUS MINERALS LTD | $1.72 | -59.8% | -59.8% | +0.3% | +1.2% | 4 | +1 | $490M | 132K | Materials |
-| 19 | **AYA** | ARTRYA LIMITED | $2.37 | -62.3% | -62.3% | +10.5% | -6.6% | 4 | +3 | $375M | 1.3M | Health Care Equipment & Services |
-| 20 | **RDY** | READYTECH HOLDINGS LIMITE | $1.49 | -44.8% | -64.2% | +4.6% | +9.0% | 2 | +2 | $183M | 113K | Software & Services |
+| 1 | **VUL** | VULCAN ENERGY RESOURCES L | $1.85 | -62.2% | -82.9% | +24.6% | +54.7% | 3 | +3 | $802M | 5.6M | Materials |
+| 2 | **DRO** | DRONESHIELD LIMITED | $1.61 | -66.1% | -75.6% | +2.4% | +30.3% | 5 | +3 | $1.5B | 9.3M | Capital Goods |
+| 3 | **BRE** | BRAZILIAN RARE EARTHS LIM | $2.48 | -62.5% | -62.5% | +9.3% | +9.7% | 5 | +3 | $672M | 1.3M | Materials |
+| 4 | **WA1** | WA1 RESOURCES LTD | $7.73 | -60.2% | -65.5% | +4.9% | +12.0% | 4 | +1 | $559M | 245K | Materials |
+| 5 | **TUA** | TUAS LIMITED | $1.75 | -77.1% | -78.9% | +1.9% | +11.0% | 5 | +3 | $951M | 2.0M | Telecommunication Services |
+| 6 | **MAF** | MA FINANCIAL GROUP LIMITE | $5.11 | -53.6% | -53.6% | +1.4% | +12.5% | 4 | +3 | $1.0B | 377K | Financial Services |
+| 7 | **PLS** | PLS GROUP LIMITED | $2.85 | -57.3% | -57.3% | +1.1% | +9.3% | 5 | +3 | $9.0B | 27.2M | Materials |
+| 8 | **LLC** | LENDLEASE GROUP | $1.79 | -63.1% | -83.1% | +1.7% | +13.2% | 2 | -1 | $1.2B | 4.1M | Real Estate Management & Development |
+| 9 | **APE** | EAGERS AUTOMOTIVE LIMITED | $15.81 | -43.7% | -52.8% | +1.2% | +11.8% | 4 | +5 | $4.5B | 931K | Consumer Discretionary Distribution & Retail |
+| 10 | **IPX** | IPERIONX LIMITED | $1.94 | -76.8% | -78.7% | +2.8% | +5.3% | 4 | +2 | $709M | 2.5M | Materials |
+| 11 | **ELV** | ELEVRA LITHIUM LIMITED | $3.38 | -75.5% | -94.1% | +2.1% | +11.1% | 4 | -1 | $642M | 2.8M | Materials |
+| 12 | **GDG** | GENERATION DEVELOPMENT GR | $2.62 | -57.7% | -65.4% | +0.2% | +0.4% | 5 | +2 | $1.1B | 1.8M | Insurance |
+| 13 | **CEL** | CHALLENGER GOLD LIMITED | $1.48 | -63.1% | -79.2% | +3.1% | +8.7% | 3 | +1 | $249M | 100K | Materials |
+| 14 | **OCL** | OBJECTIVE CORPORATION LIM | $7.75 | -52.6% | -64.9% | -0.6% | +32.9% | 2 | +5 | $733M | 83K | Software & Services |
+| 15 | **CHN** | CHALICE MINING LIMITED | $1.05 | -60.2% | -89.1% | +2.6% | +3.0% | 4 | +3 | $410M | 1.7M | Materials |
+| 16 | **CTD** | CORPORATE TRAVEL MANAGEME | $4.33 | -73.1% | -82.8% | -2.3% | +25.1% | 3 | -3 | $606M | 826K | Consumer Services |
+| 17 | **AXQ** | AURA CONSOLIDATED GROUP,  | $2.80 | -59.1% | -59.1% | +8.5% | -12.5% | 1 | +2 | $649M | 207K | Unknown |
+| 18 | **LTR** | LIONTOWN LIMITED | $0.59 | -77.6% | -81.3% | -2.5% | +12.0% | 3 | -1 | $1.9B | 34.3M | Materials |
+| 19 | **ASB** | AUSTAL LIMITED | $4.69 | -46.5% | -46.5% | +1.5% | +4.3% | 6 | +1 | $2.0B | 1.1M | Capital Goods |
+| 20 | **SLX** | SILEX SYSTEMS LIMITED | $3.06 | -68.6% | -70.8% | -3.0% | +16.2% | 4 | -2 | $875M | 2.3M | Capital Goods |
 
 **Sector breakdown:**
-- Materials: 10 (VUL, BRE, IPX, CYL, CHN, ELV, PLS, CEL, KCN, FML)
-- Capital Goods: 2 (DRO, SLX)
-- Real Estate Management & Development: 2 (LLC, PXA)
-- Software & Services: 2 (OCL, RDY)
+- Materials: 9 (VUL, BRE, WA1, PLS, IPX, ELV, CEL, CHN, LTR)
+- Capital Goods: 3 (DRO, ASB, SLX)
+- Telecommunication Services: 1 (TUA)
 - Financial Services: 1 (MAF)
+- Real Estate Management & Development: 1 (LLC)
 - Consumer Discretionary Distribution & Retail: 1 (APE)
-- Energy: 1 (DYL)
-- Health Care Equipment & Services: 1 (AYA)
+- Insurance: 1 (GDG)
+- Software & Services: 1 (OCL)
+- Consumer Services: 1 (CTD)
+- Unknown: 1 (AXQ)
 
 ---
-> ⚠️ Coverage gaps: 303 tickers not downloaded, 0 batch(es) dropped, 25 info lookups failed.
+> ⚠️ Coverage gaps: 238 tickers not downloaded, 0 batch(es) dropped, 25 info lookups failed.
 
 *Filters: min price $0.50, min mcap $100M, min vol 50,000. General information only. Not personal financial advice.*
