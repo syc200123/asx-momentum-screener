@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-30T01:16:10.537892+00:00",
-  "scan_timestamp": "2026-12-30T01:15:15.837384",
+  "generated": "2026-12-31T00:57:27.838310+00:00",
+  "scan_timestamp": "2026-12-31T00:56:55.128410",
   "paper_trading_only": true,
   "disclaimer": "PAPER-TRADING SHORTLIST ONLY. This is not a buy signal. Chart read, news and earnings checks are still manual.",
   "manual_checks_remaining": [
@@ -18,29 +18,29 @@
   },
   "price_basis": "yahoo_split_adjusted_no_dividend",
   "market_cap_status": "ok",
-  "eligible_count": 281,
-  "known_market_cap_count": 983,
+  "eligible_count": 178,
+  "known_market_cap_count": 648,
   "exclusion_counts": {
-    "price_below_min": 1184,
-    "eligible": 281,
-    "median_value_below_min": 183,
-    "stale_or_suspended": 95,
-    "listed_investment_vehicle": 57,
-    "etf": 26,
-    "insufficient_history_for_liquidity": 5,
-    "market_cap_below_min": 2
+    "price_below_min": 783,
+    "eligible": 178,
+    "median_value_below_min": 123,
+    "stale_or_suspended": 53,
+    "listed_investment_vehicle": 31,
+    "etf": 13,
+    "insufficient_history_for_liquidity": 3,
+    "market_cap_below_min": 3
   },
   "signals": [
     {
-      "code": "ACL",
-      "name": "AUSTRALIAN CLINICAL LABS LIMITED",
-      "sector": "Health Care Equipment & Services",
-      "market_cap": 671468346.0,
-      "market_cap_asof": "2026-12-30",
+      "code": "BVS",
+      "name": "BRAVURA SOLUTIONS LIMITED.",
+      "sector": "Software & Services",
+      "market_cap": 1842512897.0,
+      "market_cap_asof": "2026-12-31",
       "market_cap_source": "asx_directory",
-      "median_daily_value": 1158821.67,
-      "price": 3.63,
-      "adv20": 1245304.2925,
+      "median_daily_value": 3421421.4349999996,
+      "price": 4.12,
+      "adv20": 6438514.4415,
       "entry_checks": [
         "252-day new high"
       ],
@@ -50,357 +50,15 @@
       "insufficient_history_for": []
     },
     {
-      "code": "ALL",
-      "name": "ARISTOCRAT LEISURE LIMITED",
-      "sector": "Consumer Services",
-      "market_cap": 41984419768.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 94526008.09,
-      "price": 71.28,
-      "adv20": 107303413.57699999,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "ASX",
-      "name": "ASX LIMITED",
-      "sector": "Financial Services",
-      "market_cap": 14668997255.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 41747197.985,
-      "price": 74.395,
-      "adv20": 50033831.99875,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": true,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "AUB",
-      "name": "AUB GROUP LIMITED",
-      "sector": "Insurance",
-      "market_cap": 4430975053.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 11008890.4,
-      "price": 33.89,
-      "adv20": 14188264.1165,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "AVH",
-      "name": "AVITA MEDICAL INC.",
+      "code": "MYX",
+      "name": "MAYNE PHARMA GROUP LIMITED",
       "sector": "Pharmaceuticals, Biotechnology & Life Sciences",
-      "market_cap": 959461907.0,
-      "market_cap_asof": "2026-12-30",
+      "market_cap": 556510553.0,
+      "market_cap_asof": "2026-12-31",
       "market_cap_source": "asx_directory",
-      "median_daily_value": 1477078.47,
-      "price": 6.09,
-      "adv20": 1874333.4010000005,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": true,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "BGA",
-      "name": "BEGA CHEESE LIMITED",
-      "sector": "Food, Beverage & Tobacco",
-      "market_cap": 2094891064.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 3926527.065,
-      "price": 6.89,
-      "adv20": 5257550.540499999,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "BSL",
-      "name": "BLUESCOPE STEEL LIMITED",
-      "sector": "Materials",
-      "market_cap": 15582414221.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 41100226.495,
-      "price": 35.675,
-      "adv20": 53049253.50125001,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": true,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "CCP",
-      "name": "CREDIT CORP GROUP LIMITED",
-      "sector": "Financial Services",
-      "market_cap": 1093834376.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 2803559.2350000003,
-      "price": 16.1,
-      "adv20": 2679850.9825,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "COL",
-      "name": "COLES GROUP LIMITED.",
-      "sector": "Consumer Staples Distribution & Retail",
-      "market_cap": 32942721383.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 61367523.88,
-      "price": 24.77,
-      "adv20": 97144173.312,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "CPU",
-      "name": "COMPUTERSHARE LIMITED.",
-      "sector": "Commercial & Professional Services",
-      "market_cap": 29682824432.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 64752594.715,
-      "price": 51.59,
-      "adv20": 83926178.34300001,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": true,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "CWY",
-      "name": "CLEANAWAY WASTE MANAGEMENT LIMITED",
-      "sector": "Commercial & Professional Services",
-      "market_cap": 6817119300.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 53929779.16,
-      "price": 3.045,
-      "adv20": 41878517.61850001,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "CYL",
-      "name": "CATALYST METALS LIMITED",
-      "sector": "Materials",
-      "market_cap": 1272395481.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 6352602.9399999995,
-      "price": 4.72,
-      "adv20": 6186865.494,
-      "entry_checks": [
-        "first pullback to 20-day average"
-      ],
-      "near_252_high": false,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "DTL",
-      "name": "DATA#3 LIMITED",
-      "sector": "Software & Services",
-      "market_cap": 2864683146.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 6258913.92,
-      "price": 18.54,
-      "adv20": 8036951.459000001,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": true,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "IAG",
-      "name": "INSURANCE AUSTRALIA GROUP LIMITED",
-      "sector": "Insurance",
-      "market_cap": 22362839589.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 42065226.379999995,
-      "price": 9.6,
-      "adv20": 51258555.149000004,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": true,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "MAQ",
-      "name": "MACQUARIE TECHNOLOGY GROUP LIMITED",
-      "sector": "Software & Services",
-      "market_cap": 2032774243.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 1991623.9,
-      "price": 79.15,
-      "adv20": 11169632.027,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "MPL",
-      "name": "MEDIBANK PRIVATE LIMITED",
-      "sector": "Insurance",
-      "market_cap": 15202097885.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 40417261.205,
-      "price": 5.535,
-      "adv20": 47196769.184750006,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "PWH",
-      "name": "PWR HOLDINGS LIMITED",
-      "sector": "Automobiles & Components",
-      "market_cap": 1379876954.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 1952724.9300000002,
-      "price": 13.79,
-      "adv20": 2754568.4865,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": true,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "QBE",
-      "name": "QBE INSURANCE GROUP LIMITED",
-      "sector": "Insurance",
-      "market_cap": 43883319163.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 92619434.37,
-      "price": 29.555,
-      "adv20": 107006851.47975,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "RMS",
-      "name": "RAMELIUS RESOURCES LIMITED",
-      "sector": "Materials",
-      "market_cap": 7288982178.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 25442619.1,
-      "price": 3.82,
-      "adv20": 24849400.352999996,
-      "entry_checks": [
-        "first pullback to 20-day average"
-      ],
-      "near_252_high": false,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "TPG",
-      "name": "TPG TELECOM LIMITED.",
-      "sector": "Telecommunication Services",
-      "market_cap": 8598068772.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 11110437.530000001,
-      "price": 4.385,
-      "adv20": 27449790.2145,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "TWE",
-      "name": "TREASURY WINE ESTATES LIMITED",
-      "sector": "Food, Beverage & Tobacco",
-      "market_cap": 5468415878.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 14791357.184999999,
-      "price": 6.775,
-      "adv20": 14997881.842000002,
+      "median_daily_value": 1458285.545,
+      "price": 6.21,
+      "adv20": 2253169.5855,
       "entry_checks": [
         "252-day new high"
       ],
@@ -412,249 +70,15 @@
   ],
   "shortlist": [
     {
-      "code": "ALL",
-      "name": "ARISTOCRAT LEISURE LIMITED",
-      "sector": "Consumer Services",
-      "market_cap": 41984419768.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 94526008.09,
-      "price": 71.28,
-      "adv20": 107303413.57699999,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "QBE",
-      "name": "QBE INSURANCE GROUP LIMITED",
-      "sector": "Insurance",
-      "market_cap": 43883319163.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 92619434.37,
-      "price": 29.555,
-      "adv20": 107006851.47975,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "COL",
-      "name": "COLES GROUP LIMITED.",
-      "sector": "Consumer Staples Distribution & Retail",
-      "market_cap": 32942721383.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 61367523.88,
-      "price": 24.77,
-      "adv20": 97144173.312,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "CPU",
-      "name": "COMPUTERSHARE LIMITED.",
-      "sector": "Commercial & Professional Services",
-      "market_cap": 29682824432.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 64752594.715,
-      "price": 51.59,
-      "adv20": 83926178.34300001,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": true,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "BSL",
-      "name": "BLUESCOPE STEEL LIMITED",
-      "sector": "Materials",
-      "market_cap": 15582414221.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 41100226.495,
-      "price": 35.675,
-      "adv20": 53049253.50125001,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": true,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "IAG",
-      "name": "INSURANCE AUSTRALIA GROUP LIMITED",
-      "sector": "Insurance",
-      "market_cap": 22362839589.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 42065226.379999995,
-      "price": 9.6,
-      "adv20": 51258555.149000004,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": true,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "ASX",
-      "name": "ASX LIMITED",
-      "sector": "Financial Services",
-      "market_cap": 14668997255.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 41747197.985,
-      "price": 74.395,
-      "adv20": 50033831.99875,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": true,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "MPL",
-      "name": "MEDIBANK PRIVATE LIMITED",
-      "sector": "Insurance",
-      "market_cap": 15202097885.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 40417261.205,
-      "price": 5.535,
-      "adv20": 47196769.184750006,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "CWY",
-      "name": "CLEANAWAY WASTE MANAGEMENT LIMITED",
-      "sector": "Commercial & Professional Services",
-      "market_cap": 6817119300.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 53929779.16,
-      "price": 3.045,
-      "adv20": 41878517.61850001,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "TPG",
-      "name": "TPG TELECOM LIMITED.",
-      "sector": "Telecommunication Services",
-      "market_cap": 8598068772.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 11110437.530000001,
-      "price": 4.385,
-      "adv20": 27449790.2145,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "RMS",
-      "name": "RAMELIUS RESOURCES LIMITED",
-      "sector": "Materials",
-      "market_cap": 7288982178.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 25442619.1,
-      "price": 3.82,
-      "adv20": 24849400.352999996,
-      "entry_checks": [
-        "first pullback to 20-day average"
-      ],
-      "near_252_high": false,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "TWE",
-      "name": "TREASURY WINE ESTATES LIMITED",
-      "sector": "Food, Beverage & Tobacco",
-      "market_cap": 5468415878.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 14791357.184999999,
-      "price": 6.775,
-      "adv20": 14997881.842000002,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "AUB",
-      "name": "AUB GROUP LIMITED",
-      "sector": "Insurance",
-      "market_cap": 4430975053.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 11008890.4,
-      "price": 33.89,
-      "adv20": 14188264.1165,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "MAQ",
-      "name": "MACQUARIE TECHNOLOGY GROUP LIMITED",
+      "code": "BVS",
+      "name": "BRAVURA SOLUTIONS LIMITED.",
       "sector": "Software & Services",
-      "market_cap": 2032774243.0,
-      "market_cap_asof": "2026-12-30",
+      "market_cap": 1842512897.0,
+      "market_cap_asof": "2026-12-31",
       "market_cap_source": "asx_directory",
-      "median_daily_value": 1991623.9,
-      "price": 79.15,
-      "adv20": 11169632.027,
+      "median_daily_value": 3421421.4349999996,
+      "price": 4.12,
+      "adv20": 6438514.4415,
       "entry_checks": [
         "252-day new high"
       ],
@@ -664,129 +88,28 @@
       "insufficient_history_for": []
     },
     {
-      "code": "DTL",
-      "name": "DATA#3 LIMITED",
-      "sector": "Software & Services",
-      "market_cap": 2864683146.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 6258913.92,
-      "price": 18.54,
-      "adv20": 8036951.459000001,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": true,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "CYL",
-      "name": "CATALYST METALS LIMITED",
-      "sector": "Materials",
-      "market_cap": 1272395481.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 6352602.9399999995,
-      "price": 4.72,
-      "adv20": 6186865.494,
-      "entry_checks": [
-        "first pullback to 20-day average"
-      ],
-      "near_252_high": false,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "BGA",
-      "name": "BEGA CHEESE LIMITED",
-      "sector": "Food, Beverage & Tobacco",
-      "market_cap": 2094891064.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 3926527.065,
-      "price": 6.89,
-      "adv20": 5257550.540499999,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "PWH",
-      "name": "PWR HOLDINGS LIMITED",
-      "sector": "Automobiles & Components",
-      "market_cap": 1379876954.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 1952724.9300000002,
-      "price": 13.79,
-      "adv20": 2754568.4865,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": true,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "CCP",
-      "name": "CREDIT CORP GROUP LIMITED",
-      "sector": "Financial Services",
-      "market_cap": 1093834376.0,
-      "market_cap_asof": "2026-12-30",
-      "market_cap_source": "asx_directory",
-      "median_daily_value": 2803559.2350000003,
-      "price": 16.1,
-      "adv20": 2679850.9825,
-      "entry_checks": [
-        "252-day new high"
-      ],
-      "near_252_high": true,
-      "on_track1": false,
-      "next_earnings_date": "not available",
-      "insufficient_history_for": []
-    },
-    {
-      "code": "AVH",
-      "name": "AVITA MEDICAL INC.",
+      "code": "MYX",
+      "name": "MAYNE PHARMA GROUP LIMITED",
       "sector": "Pharmaceuticals, Biotechnology & Life Sciences",
-      "market_cap": 959461907.0,
-      "market_cap_asof": "2026-12-30",
+      "market_cap": 556510553.0,
+      "market_cap_asof": "2026-12-31",
       "market_cap_source": "asx_directory",
-      "median_daily_value": 1477078.47,
-      "price": 6.09,
-      "adv20": 1874333.4010000005,
+      "median_daily_value": 1458285.545,
+      "price": 6.21,
+      "adv20": 2253169.5855,
       "entry_checks": [
         "252-day new high"
       ],
       "near_252_high": true,
-      "on_track1": true,
+      "on_track1": false,
       "next_earnings_date": "not available",
       "insufficient_history_for": []
     }
   ],
-  "failed_breakdown_log": [
-    {
-      "code": "TAH",
-      "name": "TABCORP HOLDINGS LIMITED",
-      "sector": "Consumer Services",
-      "week_ending": "2026-12-25",
-      "week_low": 0.75,
-      "week_close": 0.765,
-      "prior_20w_low": 0.755,
-      "log_only": true
-    }
-  ],
+  "failed_breakdown_log": [],
   "notes": [
-    "22 market cap(s) were reused from an earlier scan and are labelled with their as-of date.",
-    "Scan coverage: 1833 downloaded, 238 not downloaded, 238 empty histories."
+    "4 market cap(s) were reused from an earlier scan and are labelled with their as-of date.",
+    "Scan coverage: 1187 downloaded, 884 not downloaded, 884 empty histories."
   ],
-  "latest_session": "2026-12-30"
+  "latest_session": "2026-12-31"
 }
