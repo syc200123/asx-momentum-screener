@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-31T00:57:27.838310+00:00",
-  "scan_timestamp": "2026-12-31T00:56:55.128410",
+  "generated": "2027-01-01T01:15:25.994906+00:00",
+  "scan_timestamp": "2027-01-01T01:15:07.442126",
   "paper_trading_only": true,
   "disclaimer": "PAPER-TRADING SHORTLIST ONLY. This is not a buy signal. Chart read, news and earnings checks are still manual.",
   "manual_checks_remaining": [
@@ -18,16 +18,15 @@
   },
   "price_basis": "yahoo_split_adjusted_no_dividend",
   "market_cap_status": "ok",
-  "eligible_count": 178,
-  "known_market_cap_count": 648,
+  "eligible_count": 180,
+  "known_market_cap_count": 654,
   "exclusion_counts": {
-    "price_below_min": 783,
-    "eligible": 178,
-    "median_value_below_min": 123,
-    "stale_or_suspended": 53,
-    "listed_investment_vehicle": 31,
-    "etf": 13,
-    "insufficient_history_for_liquidity": 3,
+    "price_below_min": 803,
+    "eligible": 180,
+    "median_value_below_min": 174,
+    "listed_investment_vehicle": 35,
+    "etf": 12,
+    "insufficient_history_for_liquidity": 4,
     "market_cap_below_min": 3
   },
   "signals": [
@@ -36,11 +35,11 @@
       "name": "BRAVURA SOLUTIONS LIMITED.",
       "sector": "Software & Services",
       "market_cap": 1842512897.0,
-      "market_cap_asof": "2026-12-31",
+      "market_cap_asof": "2027-01-01",
       "market_cap_source": "asx_directory",
       "median_daily_value": 3421421.4349999996,
       "price": 4.12,
-      "adv20": 6438514.4415,
+      "adv20": 6551863.0575,
       "entry_checks": [
         "252-day new high"
       ],
@@ -50,19 +49,73 @@
       "insufficient_history_for": []
     },
     {
-      "code": "MYX",
-      "name": "MAYNE PHARMA GROUP LIMITED",
-      "sector": "Pharmaceuticals, Biotechnology & Life Sciences",
-      "market_cap": 556510553.0,
-      "market_cap_asof": "2026-12-31",
+      "code": "CLW",
+      "name": "CHARTER HALL LONG WALE REIT",
+      "sector": "Equity Real Estate Investment Trusts (REITs)",
+      "market_cap": 2707536089.0,
+      "market_cap_asof": "2027-01-01",
       "market_cap_source": "asx_directory",
-      "median_daily_value": 1458285.545,
-      "price": 6.21,
-      "adv20": 2253169.5855,
+      "median_daily_value": 5554518.675,
+      "price": 3.64,
+      "adv20": 7121960.034,
       "entry_checks": [
-        "252-day new high"
+        "first pullback to 20-day average"
+      ],
+      "near_252_high": false,
+      "on_track1": false,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "CQR",
+      "name": "CHARTER HALL RETAIL REIT",
+      "sector": "Equity Real Estate Investment Trusts (REITs)",
+      "market_cap": 2446976654.0,
+      "market_cap_asof": "2027-01-01",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 6312122.76,
+      "price": 4.1,
+      "adv20": 7989041.094000002,
+      "entry_checks": [
+        "first pullback to 20-day average"
       ],
       "near_252_high": true,
+      "on_track1": false,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "HDN",
+      "name": "HOMECO DAILY NEEDS REIT",
+      "sector": "Equity Real Estate Investment Trusts (REITs)",
+      "market_cap": 2678047625.0,
+      "market_cap_asof": "2027-01-01",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 4160485.425,
+      "price": 1.25,
+      "adv20": 6493266.42925,
+      "entry_checks": [
+        "first pullback to 20-day average"
+      ],
+      "near_252_high": false,
+      "on_track1": false,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "NHC",
+      "name": "NEW HOPE CORPORATION LIMITED",
+      "sector": "Energy",
+      "market_cap": 4862508924.0,
+      "market_cap_asof": "2027-01-01",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 17858012.86,
+      "price": 5.64,
+      "adv20": 17134338.794,
+      "entry_checks": [
+        "first pullback to 20-day average"
+      ],
+      "near_252_high": false,
       "on_track1": false,
       "next_earnings_date": "not available",
       "insufficient_history_for": []
@@ -70,15 +123,69 @@
   ],
   "shortlist": [
     {
+      "code": "NHC",
+      "name": "NEW HOPE CORPORATION LIMITED",
+      "sector": "Energy",
+      "market_cap": 4862508924.0,
+      "market_cap_asof": "2027-01-01",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 17858012.86,
+      "price": 5.64,
+      "adv20": 17134338.794,
+      "entry_checks": [
+        "first pullback to 20-day average"
+      ],
+      "near_252_high": false,
+      "on_track1": false,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "CQR",
+      "name": "CHARTER HALL RETAIL REIT",
+      "sector": "Equity Real Estate Investment Trusts (REITs)",
+      "market_cap": 2446976654.0,
+      "market_cap_asof": "2027-01-01",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 6312122.76,
+      "price": 4.1,
+      "adv20": 7989041.094000002,
+      "entry_checks": [
+        "first pullback to 20-day average"
+      ],
+      "near_252_high": true,
+      "on_track1": false,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
+      "code": "CLW",
+      "name": "CHARTER HALL LONG WALE REIT",
+      "sector": "Equity Real Estate Investment Trusts (REITs)",
+      "market_cap": 2707536089.0,
+      "market_cap_asof": "2027-01-01",
+      "market_cap_source": "asx_directory",
+      "median_daily_value": 5554518.675,
+      "price": 3.64,
+      "adv20": 7121960.034,
+      "entry_checks": [
+        "first pullback to 20-day average"
+      ],
+      "near_252_high": false,
+      "on_track1": false,
+      "next_earnings_date": "not available",
+      "insufficient_history_for": []
+    },
+    {
       "code": "BVS",
       "name": "BRAVURA SOLUTIONS LIMITED.",
       "sector": "Software & Services",
       "market_cap": 1842512897.0,
-      "market_cap_asof": "2026-12-31",
+      "market_cap_asof": "2027-01-01",
       "market_cap_source": "asx_directory",
       "median_daily_value": 3421421.4349999996,
       "price": 4.12,
-      "adv20": 6438514.4415,
+      "adv20": 6551863.0575,
       "entry_checks": [
         "252-day new high"
       ],
@@ -88,19 +195,19 @@
       "insufficient_history_for": []
     },
     {
-      "code": "MYX",
-      "name": "MAYNE PHARMA GROUP LIMITED",
-      "sector": "Pharmaceuticals, Biotechnology & Life Sciences",
-      "market_cap": 556510553.0,
-      "market_cap_asof": "2026-12-31",
+      "code": "HDN",
+      "name": "HOMECO DAILY NEEDS REIT",
+      "sector": "Equity Real Estate Investment Trusts (REITs)",
+      "market_cap": 2678047625.0,
+      "market_cap_asof": "2027-01-01",
       "market_cap_source": "asx_directory",
-      "median_daily_value": 1458285.545,
-      "price": 6.21,
-      "adv20": 2253169.5855,
+      "median_daily_value": 4160485.425,
+      "price": 1.25,
+      "adv20": 6493266.42925,
       "entry_checks": [
-        "252-day new high"
+        "first pullback to 20-day average"
       ],
-      "near_252_high": true,
+      "near_252_high": false,
       "on_track1": false,
       "next_earnings_date": "not available",
       "insufficient_history_for": []
@@ -109,7 +216,7 @@
   "failed_breakdown_log": [],
   "notes": [
     "4 market cap(s) were reused from an earlier scan and are labelled with their as-of date.",
-    "Scan coverage: 1187 downloaded, 884 not downloaded, 884 empty histories."
+    "Scan coverage: 1211 downloaded, 860 not downloaded, 860 empty histories."
   ],
   "latest_session": "2026-12-31"
 }
